@@ -1,6 +1,6 @@
 # HANDOFF — README profile GTA VI (đọc file này trước khi sửa)
 
-Repo: `luchub-19/luchub-19` (công khai). Thư mục máy: `~/luchub-19-profile`. Cập nhật lần cuối: 2026-11-28 (HUD v3 nối Actions).
+Repo: `luchub-19/luchub-19` (công khai). Thư mục máy: `~/linktink/luchub-19`. Cập nhật lần cuối: 2026-11-29 (T4.3: rút gọn mục 6–8, ghi chú v3 chuyển sang docs/archive/).
 File này là nguồn sự thật cho các session sau. Đọc xong là biết: mục tiêu, đã quyết gì, đã làm gì, sai ở đâu, làm gì tiếp.
 
 ## 1. Mục tiêu và ràng buộc của chủ repo
@@ -118,6 +118,9 @@ logo xếp tầng có cảnh trong ruột chữ, thêm mission `didau`, hồ sơ
 - Chữ MỚI: `P1 P2 P3`, `FM`, `ST` (nhãn máy) và `NOW PLAYING` (hook v2 "Now playing", in hoa trên LCD). `ON AIR` KHÔNG dùng (đã ở dải chương 05). Tên đài + 3 bài đọc thẳng từ `data/radio.json`.
 - Mình tự thêm (chủ repo chưa phản đối): decal tên đài Pricedown trên dải che nắng; thông hương hình cọ treo ở gương; kính râm trên táp lô; sọc hồng + cam trên mui xe (xe chữ ký T1.2); xe ngược chiều chạy qua; máy lệch phải khỏi trục vô lăng để mặt đài nằm giữa khung.
 
+### Quyết định cho T3.7 (2026-11-28; PLAN mục G không có câu cho T3.7, chủ repo trả lời 4 câu trước khi vẽ) — Chân trang
+- Kiểu: **chữ cuộn lên, lặp** (khung t = 0 đọc được như bảng tĩnh). Cảnh nền: **Ocean Drive lúc đêm muộn**. Chữ: **danh đề kiểu "VAI … TÊN"**, chữ mới do mình đề xuất, phải duyệt từng dòng. Hoạt ảnh: **cuộn chữ + hạt phim nhẹ**. Cả bốn chọn phương án đề xuất.
+- Ảnh rắn (nhánh `output`) là file ngoài, KHÔNG nhúng được vào SVG: tấm danh đề đặt NGAY TRÊN ảnh rắn trong README (hai ảnh 100% bề rộng).
 ### Quyết định cho T0.2 (2026-11-27) — chi tiết ở `docs/STYLE.md`
 - Bảng màu **lai: trời trên lạnh, chân trời ấm**; bóng lạnh, nắng ấm.
 - Xanh lá **chỉ làm màu phụ** (cọ, nước nông, pastel bạc hà, tiền mặt HUD); không có neon xanh lá.
@@ -258,11 +261,13 @@ Lưu ý khi chạy Actions: số liệu Actions (GITHUB_TOKEN) có thể lệch 
 sau mỗi lần push, Actions sẽ ghi đè `assets/hud.svg` — luôn `git pull --rebase` trước khi push.
 Workflow có `concurrency` để hai lượt chạy không tranh nhánh `output`/`main`.
 
-## 6. Hiện trạng (cập nhật 2026-11-28, sau khi nối asset v3; CHƯA push)
-**README (chưa sửa, theo thứ tự):** banner → 01 PLAYER ONE → 02 PLAYER STATUS (HUD) → 03 MISSIONS (vibeKing + Classified) → 04 LOADOUT → 05 RADIO → ảnh rắn + dòng fan-made.
-Asset v3 đã ghi ĐÈ đúng tên README dùng (phương án A chủ repo chọn 28/11), nên README hiện ra v3 ngay khi push, trừ didau (file mới, README chưa trỏ tới). HUD v3 đã nối ở commit sau (mục 8, "HUD v3 nối Actions").
+## 6. Hiện trạng (cập nhật 2026-11-29)
+**Trên GitHub (`origin/main` = `e793541`, đã push):** 12 SVG v3 trong `assets/` (ghi đè đúng tên v2; `poster-didau.svg` là file mới) + HUD v3 do Actions dựng hằng ngày (nền `data/hud-plate.webp` + `hud_layer.compose`).
+Dung lượng đo 29/11: `assets/*.svg` tổng 3 625 493 B (3,46 MiB, ngân sách ≤ 5 MB), banner 924 705 B (903 KiB, ngân sách ≤ 1 MiB): đạt.
+**README (commit 29/11, chưa push):** `?v=3` trên 13 ảnh, alt mới theo từng áp phích, link didau (Mission 02), Classified → "Mission 03". `tools/budget.py` (đã cắt `?v=`/`#`) đo 29/11: tổng 3 544,5 KB, đạt.
+Chưa vào `assets/`: chân trang T3.7 (xem mục 8).
 
-| File (v3, dựng bằng `--static`) | Nguồn đã duyệt | Dung lượng |
+| File (v3, dựng bằng `--static`, trừ `hud.svg`) | Nguồn đã duyệt | Dung lượng |
 |---|---|---|
 | `banner.svg` | T2.4 (Ocean Drive nhìn bắc, xe co + dịch về điểm tụ) | 903 KB |
 | `h-profile` / `h-status` / `h-missions` / `h-loadout` / `h-radio.svg` | T3.1 dải 01–05 (05 = bản A micro + ON AIR) | 55–57 KB mỗi dải |
@@ -270,24 +275,10 @@ Asset v3 đã ghi ĐÈ đúng tên README dùng (phương án A chủ repo chọ
 | `poster-vibeking.svg` / `poster-didau.svg` / `poster-classified.svg` | T3.4 (MISSION 01 / 02 / 03) | 420 / 388 / 285 KB |
 | `loadout.svg` | T3.5 vòng chọn vũ khí, 4 góc | 271 KB |
 | `poster-radio.svg` | T3.6 mặt đài trong xe | 280 KB |
-| `hud.svg` | **HUD v3** (Actions hằng ngày, nền `data/hud-plate.webp` + `hud_layer.compose`) | 334 KB |
+| `hud.svg` | T3.3 HUD v3 (Actions hằng ngày) | 333 KB |
 
-Kiểm 28/11: khung t = 0 và t = 5 so với bản trong `docs/style/t*/`: 10 file khớp tuyệt đối; banner sai số TB 1.3/255 (max 30, 4 px > 20; nhiễu mã hoá do render lại từ đầu, đủ 28 ảnh), Safehouse TB 0.33/255.
-`budget.py`: trang 2.96 MB (+ didau 0.38 MB khi README trỏ tới = 3.35 MB; HUD v3 thêm ~0.19 MB → sau khi nối HUD đo được 3,155 KB chưa tính didau), banner 903 KB ≤ 1 MiB: đạt. `preview.py` sáng/tối: hiển thị đúng.
-Chế độ mặc định đã thử trong bản sao sạch không có Pricedown, venv chỉ fonttools: chỉ ghi `hud.svg` (giống hệt bản đã commit); `--static` dừng mã 1.
-
-**Bảng v2 cũ (đã bị thay, lấy lại bằng `git show 9a1aa20:assets/<file>`):**
-
-| File | Nội dung |
-|---|---|
-| `banner.svg` | Cảnh nhiều lớp: trời/mây/mặt trời, skyline xa mờ, biển, logo `LUCHUB-19` có quang sai màu, đường + đèn đường + xe chạy, đàn chim chữ V, cọ tiền cảnh che một phần chữ, vignette + hạt phim. Tagline tự gõ 3 câu |
-| `h-*.svg` | 5 dải tiêu đề chương (`chapter()`), gradient riêng từng chương, tiêu đề lệch trái/phải xen kẽ |
-| `poster-profile.svg` | Hồ sơ: bóng người đội mũ trùm trong khung lục giác (`figure_scene()`), thẻ tin nhắn nổi trượt vào sau 1 giây |
-| `hud.svg` | HUD đặt trên cảnh phố: thanh hồng/cyan/tím kèm biểu tượng, tiền xếp chồng, 6 sao truy nã nhấp nháy, minimap, dòng mục tiêu tính từ số commit còn thiếu. Tự cập nhật hằng ngày |
-| `poster-vibeking.svg` | Nền = cảnh combat thật làm mờ; hình cắt = boss Sentinel trong khung lục giác nổi. Link tới repo vibeKing |
-| `poster-classified.svg` | Hồ sơ mật: thanh đen, ổ khóa, con dấu CLASSIFIED. Che dự án riêng tư, không link |
-| `loadout.svg` | 4 tấm xiên (C/C++, Python, TypeScript, Linux), chữ lớn tràn khung |
-| `poster-radio.svg` | Mặt đài FM (`dial_scene()`) kim chạy + equalizer; bài từ `data/radio.json` |
+Kiểm 28/11 khi nối asset: khung t = 0 và t = 5 so với `docs/style/t*/` khớp tuyệt đối (10 file); banner sai số TB 1.3/255 (nhiễu mã hoá); `preview.py` nền sáng/tối hiển thị đúng.
+Bản v2 cũ: `git show 9a1aa20:assets/<file>`; bảng mô tả v2 nằm ở `docs/archive/HANDOFF-v3-notes.md`.
 
 **Chữ ĐÃ được chủ repo duyệt nguyên văn (2026-11-27) — đừng đổi nếu không được yêu cầu:**
 hook hồ sơ "Wants clean code. The bugs have other plans.", thoại "Works on my machine." / "One more commit.", thẻ tin nhắn "Find me on GitHub. Messages answered at the speed of a compile.",
@@ -308,140 +299,49 @@ Hook "Hold the last line" lấy từ menu game vibeKing.
 ## 7. Câu hỏi MỞ cho chủ repo
 - Bộ đếm lượt xem: có chấp nhận một dịch vụ ngoài không? (chưa làm)
 - Rice chính ở laptop: mô tả đúng là gì (WM/compositor, shell, điểm đặc biệt)? `sway-ultricing` chỉ là một phần.
-- Đã chốt thêm `didau`; chưa làm `sway-ultricing`, `dsa-web1.0`. Các câu hỏi cho từng mốc của v3: xem PLAN-v3 mục G.
+- `sway-ultricing` và `dsa-web1.0` có làm thành mission/áp phích không? (chưa làm; `didau` đã làm)
 - Giới thiệu bản thân sâu hơn (đang học/làm gì, vài điều ít ai đoán ra) — chỉ viết khi chủ repo cung cấp.
 
 ## 8. Việc còn lại
-- **Làm theo `docs/PLAN-v3.md`** (task + model gợi ý + mốc duyệt). T0.1 xong (`docs/REFERENCES.md`, chưa commit).
-  T0.2 **xong, đã duyệt**: `docs/STYLE.md` + trang mẫu `docs/style/style-sample.jpg` (sinh bằng `tools/style_sample.py`, cần venv có fonttools + pillow + numpy;
-  Pricedown ở `tools/fonts/local/` không commit; Tilt Neon đã ở `tools/fonts/`).
-  T0.0 (hotfix xe) **xong, đã duyệt và commit riêng** (27/11): xe nêm mui trước dài, chùm đèn thấp từ mũi xe, đèn hậu trong thân, bánh trong làn, vạch đường đứng yên.
-  T0.3 **xong**: 12 SVG giống hệt từng byte và 48 PNG (12 SVG × mốc 0/2.4/6/12 s) diff = 0 so với trước khi tách.
-  T0.4 **xong, chủ repo đã xác nhận trên GitHub (27/11)**: SVG có nền WebP/JPEG nhúng (data URI) + SMIL hiển thị được qua `<img>`. Code ở `tools/art/scene.py`, `post.py`, `render.py`, `trial_t04.py`. Nhánh tạm `lab-t04` và thư mục `lab/` đã xoá; chạy `python tools/art/trial_t04.py` để sinh lại 3 SVG thử.
-  T0.5 **xong**: `tools/preview.py` xuất bảng nhiều mốc (cột 390 px, nền trắng, `--dark`); `tools/budget.py` kiểm ngân sách (cả trang ≤ 5 MB, banner ≤ 1 MB, đo byte gốc, 1 MB = 1 MiB). Hiện trang ~0.95 MB, banner 91 KB, đạt. Ảnh rắn từ nhánh `output` không đo được.
-  T1.1 **xong, đã duyệt và commit** (27/11), trang mẫu `docs/style/t11-deco.jpg`. Chạy lại: `<venv>/bin/python tools/art/sample_t11.py`.
-  Lưu ý kỹ thuật: Chrome headless vẽ sai khi khung thấp (~112 px ra gần đen) → `sample_t11.run()` render khung ≥ 320 px rồi cắt.
-  Neon trong `deco.py` là bản tối thiểu, T1.4 thay bằng `neon.py`. Chữ neon dọc ở cỡ nhỏ (k ≈ .5) hơi nhoè.
-  T1.2 **xong, đã duyệt và commit** (27/11), trang mẫu `docs/style/t12-car.jpg`. Chạy lại: `<venv>/bin/python tools/art/sample_t12.py [--anim out.svg]`.
-  Ghi chú T1.2: toạ độ xe cục bộ dài 200 (k = 1 → 200 px), mặt đường y = 0. Hông xe phản chiếu phía sau người xem (trời đông/biển) nên chỉ đúng
-  khi máy quay ở phía biển; banner nhìn về bắc thì xe chạy dọc phố về điểm tụ — T2.1 cần quyết góc xe (ngang hay 3/4), bộ sinh hiện chỉ có nhìn ngang.
-  Phản chiếu đường ướt dựng lại thân xe trong một Scene phụ (lượt màu) rồi lật gương. SVG động: xe vẽ bằng nét vector (raster_ink=False), không có halftone/viền mực raster.
-  T1.3 **xong, đã duyệt và commit** (27/11), trang mẫu `docs/style/t13-palm.jpg`. Chạy lại: `<venv>/bin/python tools/art/sample_t13.py [--anim out.svg]`.
-  Chủ repo chốt trước khi vẽ (27/11; PLAN mục G không có câu cho T1.3): thư viện **cọ dừa + cọ hoàng gia + cọ lùn**; màu lá **theo STYLE (gần INK + viền sáng)**; đung đưa **cả tán + từng tàu lá**.
-  Ghi chú T1.3: một cây vector (L2, k ≈ 1) nặng khoảng 50 KB trong SVG động (đã dùng `<use>` cho viền và đường đi tương đối nguyên); 6 cây ≈ 300 KB, cân với ngân sách banner ≤ 1 MB.
-  Cọ L0 mờ khí quyển 30% (ngoại lệ đã ghi ở STYLE 1.8). Lá khô rũ và quả dừa vẽ sau cùng nên che gốc tán.
-  T1.4 **xong, đã duyệt và commit** (chủ repo "duyệt ổn", 28/11; 5 câu mốc 🔶 theo phương án trong mẫu: giữ 4 màu neon, panel, flamingo, deco.py chưa nối neon.py), trang mẫu `docs/style/t14-neon.jpg`. Chạy lại: `<venv>/bin/python tools/art/sample_t14.py [--anim out.svg]`.
-  Ghi chú T1.4: chữ vẽ ở cỡ chuẩn 60 rồi co bằng `transform` (quầng và bộ lọc erode co theo). Biển trên mặt tiền cần **nền tối đỡ phía sau** (panel) mới đọc được trên nền cửa sổ; để biển trần chìm vào tường.
-  SVG động thử: 4 biển vector ≈ 260 KB (cả file 359 KB với nền WebP); khi vào banner (≤ 1 MB, còn cọ + xe) nên bớt SMIL: bỏ `hum` ở biển nhỏ, gộp timeline.
-  Chữ hỏng/khởi động dựng bằng `<animate opacity>` nhiều keyTimes (bước cứng cách 2 ms), cần xem trên GitHub thật khi vào banner.
-  T1.5 **xong, đã duyệt và commit** (chủ repo "duyệt hết", 28/11; 5 câu mốc 🔶 theo phương án trong mẫu: giữ mặt trời dẹt 66%, bồ nông, tháp lục giác, cầu tàu, nét mây L1), trang mẫu `docs/style/t15-sky-sea-street.jpg` (9 phần: cảnh chính có đánh số 10 chi tiết bắt buộc, mặt trời dẹt ba độ cao, cận cảnh, 6 chòi, 4 mức chi tiết, người + chim, theo giờ, sóng 6 khung). Chạy lại: `<venv>/bin/python tools/art/sample_t15.py [--anim out.svg]`.
-  Ghi chú T1.5: (1) **Lớp vector SMIL luôn nằm trên nền raster** nên bọt/bồ nông vector che luôn chòi và cọ đứng trước chúng. Khi dựng banner (T2.3/T2.4) cần tách nền raster làm hai lớp
-  (sau: trời + biển; trước: vật đứng trên biển, WebP có alpha) rồi kẹp lớp SMIL ở giữa, hoặc chỉ làm bọt tĩnh. SVG động thử 196 KB (nền WebP ~160 KB + vector 17 KB); chưa đưa mây trôi, đung đưa cọ, người đi, cờ, đèn chập chờn vào.
-  (2) Cảnh chính theo cách "sân khấu 2.5D" đã duyệt ở STYLE: khách sạn nhìn thẳng, biển bên phải cùng đường chân trời; phố cắt dựng bằng hình thang hội tụ về mặt trời. T2.1 quyết bố cục thật.
-  (3) Hình bồ nông ở cỡ nhỏ ổn, ở cỡ lớn (k ≥ 3) còn hơi "vịt" (thân mập); cầu tàu là hình thang phối cảnh, đọc rõ nhất ở cận cảnh có người câu cá.
-  (4) Khung phụ mặt trời dẹt dùng nước phía tây (vịnh) nên có cột lấp lánh; ở banner (nhìn bắc) biển phía đông **không** phản chiếu mặt trời (STYLE 1.2).
-  T1.6 **xong code + trang mẫu, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit), trang mẫu `docs/style/t16-safehouse.jpg` (11 phần: cảnh bàn làm việc 12 chi tiết đánh số, laptop 6 góc, sticker cận cảnh, cốc ×4, tai nghe ×4, điện thoại ×4,
-  rèm ×4, cây + đèn, dây/note/thẻ, 4 mức chi tiết, 3 ánh sáng). Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t16.py [--anim out.svg] [--only 1,3]`.
-  Ghi chú T1.6: (1) Máy này không có Pricedown → tiêu đề trang mẫu dùng Anton (các trang T1.1–T1.5 dùng Pricedown); chạy lại ở máy chủ repo sẽ ra Pricedown. (2) Sticker nhãn có dòng chữ nhỏ `ISSUE CLOSED · WON'T FIX` (3 px, do mình thêm,
-  KHÔNG nằm trong danh sách chữ đã duyệt) và màn khoá điện thoại hiện `23:19`: chủ repo cần xác nhận giữ hay bỏ. (3) Mặt trong màn terminal là nội dung thật nhưng chữ ở cỡ k = 1.5 chỉ đọc được ở trang mẫu, ở README sẽ là kết cấu. (4) Chưa kiểm khổ 390 px
-  và nền trắng (mục checklist kỹ thuật): làm khi dựng asset thật ở T3.2. (5) SVG động thử 169 KB (nền WebP 95 KB + vector 16 KB); con trỏ terminal nhấp nháy có SMIL (`anim=True`) nhưng chưa đưa vào bản thử vì terminal nằm trong nền raster.
-  (6) Lớp SMIL luôn nằm trên nền raster (như ghi chú T1.5): khói và sọc neon ở trên cùng, che vật đứng trước chúng nếu có. (7) Chưa làm: tay cầm/gamepad, sách, ảnh nền tường; cảnh chính chưa có lớp L3 sát khung (T3.2 quyết).
-  T2.2 + T2.3 **xong code + trang mẫu, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). `assets/` và README CHƯA đổi (banner cũ vẫn chạy).
-  Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t23.py [--svg out.svg] [--keep DIR]` rồi `.../sample_t22.py` (trang logo cắt ảnh banner T2.3).
-  Ghi chú T2.2: (1) Logo = LUCHUB (ruột trời hoàng hôn + tháp xa + 3 cọ) / 19 to 1.32× lệch phải, **đỉnh số 19 là chân trời chung**, mặt trời retro lặn vào đó, cột phản chiếu trong ruột 19.
-  Viền: khối đùn chàm · mực · hồng/cyan · mực · chỉ kem · bóng loáng. Quang sai do post (Region ca). (2) Máy này đã tải lại Pricedown vào `tools/fonts/local/` (gitignore, theo STYLE 5.4).
-  (3) Ở 110 px chữ LUCHUB còn đọc được nhờ viền hồng, chi tiết ruột thành kết cấu.
-  Ghi chú T2.3: (1) **Phối cảnh thật** thay "tấm phông" của bản phác: mặt tiền render phẳng rồi bẻ homography (persp.py); biển neon blade vẽ CHÍNH DIỆN (biển thật nhô vuông góc tường nên quay về máy quay),
-  vì vậy biển `LUCHUB` đặt thành blade dọc ở toà HERO thay vì chạy dọc thân tháp (thân tháp nằm trong mặt tiền bị co, không đọc được) — cần chủ repo xác nhận.
-  (2) 1 đv deco = 0.06 m (khách sạn nhỏ hơn thật ~15% để mái dãy xa lọt khung). Mắt 2 m, tiêu cự 600, điểm tụ (696, 238).
-  (3) Xe chữ ký nhìn từ sau (car3d.py, không đụng car.py đã duyệt): dải đèn hậu liền có lá chắn, kính sau lá chắn, cánh gió, nóc targa, hông trái nhận nắng ấm; ánh đèn pha trên đường phía trước = xe chạy về điểm tụ.
-  (4) Thêm ngoài danh sách: bàn ô dù quán cà phê vỉa hè trái, vạch qua đường tiền cảnh + ở phố ngang, xe ngược chiều tít xa, dấu chân + dép trên cát, vệt dầu (bất toàn), 1 cột đèn xa tắt.
-  Neon trong cảnh: hồng + cyan chính, vàng điểm (LUNA); SEAGLASS đổi cobalt → cyan, SOLANA mái che cobalt → cyan để đúng luật ≤ 2 màu + 1 điểm.
-  (5) Dung lượng: SVG tĩnh 462 KB (nền WebP 1.5× giới hạn 330 KB, chừa ~550 KB cho SMIL của T2.4); JPEG xem nhanh 230 KB. budget.py đạt (assets chưa đổi).
-  (6) Chưa làm (T2.4): mặt trời của logo chìm dần, xe đi về điểm tụ (co + dịch), neon nhấp nháy, cọ đung đưa, tagline tự gõ. Lớp vector động sẽ nằm TRÊN nền raster nên vật động phải là vật đứng trước (biển, xe, cọ gần) hoặc tách nền làm hai lớp như ghi chú T1.5.
-  (7) Điểm yếu đã biết: khách sạn gần nhất bị phóng ~3× từ khung cục bộ nên nét hơi mềm; tháp ống khói của HERO bị khung cắt; biển chỉ là nêm hẹp ở mép phải (đúng phối cảnh nhìn bắc).
-  T2.4 **xong code + trang mẫu, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). `docs/style/t24-banner.svg` (918 KB, ngân sách 1 MiB: đạt, còn ~100 KB) + `docs/style/t24-frames.jpg` (6 mốc). `assets/` và README CHƯA đổi.
-  Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t24.py [--out f.svg] [--work DIR] [--sheet f.jpg] [--frames 5.5,9.5]` (lần đầu ~6 phút vì dựng ~25 biến thể; có cache ở `--work`, mặc định /tmp/t24-work; `--fresh` xoá cache).
-  Cách làm: cả cảnh là MỘT ảnh raster nên mỗi vật động được tách bằng hiệu hai khung (dựng cảnh bỏ/đổi một vật → cùng hậu kỳ → sprite WebP có alpha; xem `anim.py`). Plate (cảnh không có vật động, WebP 252 KB) + 26 sprite (≈365 KB). Khung t = 0 ghép lại ≈ ảnh tĩnh T2.3: sai số TB 4.9/255 so với 3.8/255 của riêng nén plate (đo ngoài dải tagline).
-  Chuyển động (chu kỳ chính 24 s; các vật khác lặp theo chu kỳ riêng): (1) xe co đều quanh điểm tụ (đúng phối cảnh: z tăng 1 m/s từ 8 m), mờ dần 13–17 s, chiếc kế tiếp vào từ phía sau máy quay 23.0–23.5 s; (2) 4 đám mây tích trôi ngang qua lại 8–16 px (chu kỳ 44–72 s), vật che mây (đèn, toà, logo) là một sprite "mặt nạ" nằm TRÊN mây;
-  (3) 3 cọ xa + cọ sát khung đung đưa quanh gốc (0.8–2°, chu kỳ 6.4–9 s; cả cây, không tách tán); (4) biển neon = mảnh vá "tắt" bật/tắt: LUCHUB sập nguồn rồi bật lại từng chữ (timeline `tl_startup` thật của neon.py, chu kỳ 14 s), CORAL chữ R hỏng (timeline `broken`), SEAGLASS/LUNA/PALMETTO/SOLANA mỗi biển giật một lần;
-  (5) 6 ô cửa sổ bật đèn rồi tắt (2 ô lớn ở SEAGLASS, các ô còn lại ở toà xa chỉ là khe hẹp nên khó thấy); (6) tagline: 3 câu ĐÃ DUYỆT (đọc thẳng từ `TAGLINES` trong build_assets.py) tự gõ/xoá lần lượt, câu 1 hiện đủ ở t = 0.
-  Cần chủ repo xác nhận: (a) **xe "co + dịch" về điểm tụ** thay cho "chạy sang phải" ở STYLE 6 (HANDOFF T2.1 việc (3)); chiếc kế tiếp hiện lên từ phía sau máy quay bằng fade 0.5 s; (b) xem trên GitHub thật: `<animate>` con của `<image>` (opacity), `animateTransform` rotate/scale/translate và `calcMode="discrete"` cho clipPath tagline — SMIL của T0.4 mới xác nhận với vật vector, chưa với sprite WebP; (c) tốc độ/biên độ có "vừa phải" chưa.
-  Điểm yếu đã biết: (1) sprite xe/cọ ở 1.5× phóng tới 1.14× khi xe vào lại nên hơi mềm; (2) sprite nằm trên plate nên vật ở giữa hai sprite chỉ đúng thứ tự cố định (mây < mặt nạ < cọ xa < xe < cọ gần), cọ xa chồng nhau dùng chuỗi cộng dồn nên cây sau không thấy phần bị cây trước che khi đung đưa; (3) quầng sáng (bloom) của đèn đường trên đám mây bị giảm nhẹ khi mây đã trôi đi (bloom nằm trong plate);
-  (4) biển tắt không tắt phản chiếu trên đường (giữ nguyên) và quầng tường tắt cùng biển; (5) chưa làm: mặt trời trong logo chìm dần, mòng biển/bồ nông, xe ngược chiều ở xa, đèn hậu nhấp nháy; (6) chưa kiểm khổ 390 px, nền sáng và app mobile; (7) `car3d` sinh id gradient có `id()` của đối tượng nên SVG xe khác nhau mỗi lần chạy (vô hại; `Stage.key` đã chuẩn hoá).
-  T3.1 **xong code + trang mẫu, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). 5 SVG ở `docs/style/t31/h-01..05.svg` (+ `h-05b/05c` bản thay thế, không SMIL), trang duyệt `docs/style/t31-chapters.jpg`. `assets/` và README CHƯA đổi (dải v2 `h-*.svg` vẫn chạy).
-  Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t31.py [--work DIR] [--no-frames]` (~1 phút; venv cần fonttools + pillow + numpy). Pricedown ở `tools/fonts/local/` (thiếu thì Anton).
-  Dung lượng: mỗi SVG 55–57 KB (≤ 60 KB), 5 dải ≈ 281 KB (5 dải v2: 112 KB). Chữ là path (Pricedown, Barlow); dải 02 tách từng chữ tiêu đề thành path riêng để chữ U chập chờn, dải 05 chữ ON AIR là path.
-  Ghi chú T3.1: (1) Nền raster ở 1.25× WebP (không 1.5× như banner) vì ngân sách; chữ là vector nên vẫn sắc. (2) SMIL mới so với T0.4/T2.4: `<animate attributeName="points">` (góc vé dải 04), `opacity` có `keyTimes` nhiều mốc, `filter` blur trên `<use>` (chữ neon dải 02, 05), `calcMode="spline"`. **Cần chủ repo xem trên GitHub thật** (desktop + app mobile). Bài học: SMIL `values`/`keyTimes` phải có mốc đầu 0 và cuối 1, sai thì trình duyệt bỏ cả animation (đã gặp ở dải 04).
-  (3) Neon ở dải 02: `neon.frame(..., anim=True)` làm khung bậc cyan đèn chạy; đã gỡ ellipse `nn-spill-*` của nó (quầng cyan nuốt quầng hồng của chữ). Biển `neon.sign` ở cỡ k ≈ 0.5 bị che chữ bởi raceway nên **không dùng** cho dòng phụ; dòng phụ dải 02 là chữ hộp đèn Barlow Bold.
-  (4) Dải 05: tường xốp tô theo hướng mỗi mặt tới hai nguồn sáng (đèn ON AIR hồng-đỏ + mixer cyan), nên sáng/tối của hình chóp không tự đặt tay. Bản B/C kém chi tiết hơn A (không SMIL); nếu chọn thì dựng thêm.
-  (5) Điểm yếu đã biết: dải 03 giống ô cửa sổ nhìn ra trời hơn là tranh in nếu dải benday quá mờ; dải 04 còn khoảng trống giữa vòng chọn và tiêu đề; dải 01 nét hơi tối/đục (halftone phủ cả tường); hoạt ảnh dải 03 (đèn rọi thở) và 05 khá nhẹ, chủ repo cho biết có "vừa phải" chưa;
-  khổ 390 px: dòng phụ còn ~6 px (thành kết cấu), nhãn `OCEAN DR`/`CHAPTER 0N` ~5 px; chưa kiểm thật trên app mobile.
-  Tiếp theo: chủ repo duyệt T1.6, T2.2, T2.3, T2.4, T3.1 → T2.5 (thay `assets/banner.svg` + README) và T3.x theo `docs/PLAN-v3.md`. T0.3 nhớ: build_assets dùng Anton thay khi thiếu Pricedown; Actions không dùng Pricedown. `style_sample.py` là nguyên mẫu của `palette.py` + `post.py`.
-  T3.2 **xong code + trang duyệt, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). `docs/style/t32/poster-profile.svg` (379 KB: nền WebP 1.5× 213 KB + vector/chữ/grain ~94 KB; ngân sách ~400 KB) + `docs/style/t32-safehouse.jpg`.
-  `assets/` và README CHƯA đổi (áp phích v2 vẫn chạy). Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t32.py [--work DIR]` (~10 s có cache).
-  Bố cục 830 × 420: hook Pricedown 2 dòng (kem/vàng) góc trên trái · tờ tiểu sử ghim tường (dải PLAYER 01 · LUCHUB-19) · đèn bàn Deco giữa (nguồn chính) · cửa sổ phải, rèm kéo nửa, ngoài là biển phía đông
-  (biển dọc hồng của chính khách sạn ở mép trái kính + ống cyan mái che mép dưới = nguồn hai màu sọc neon) · thẻ tin nhắn UI góc trên phải · bàn: tai nghe, củ sạc + dây, laptop terminal, cốc, điện thoại · L3: giấy note + tờ sticker.
-  Hoạt ảnh: sọc neon thở 2.6 s + chớp mỗi 11 s, khói cốc, con trỏ terminal (overlay đúng ma trận màn), bồ nông bay qua khoảng kính dưới rèm 24 s, thẻ tin nhắn hiện ở t = 0 rồi mỗi 16 s tắt/trượt lên từ điện thoại (màn điện thoại loé).
-  Cần chủ repo trả lời (cuối trang duyệt): (1) hook hai màu hay một; (2) giữ dải PLAYER 01 · LUCHUB-19 trên tờ giấy; (3) thẻ lặp 16 s hay trượt vào một lần; (4) sticker trên tờ đế không bong (góc bong che "E."); (5) chữ note 7.4 → 6.3; (6) mức chuyển động.
-  Điểm yếu đã biết: thân laptop khá nhạt khi sọc neon đi qua; terminal ở 390 px thành kết cấu; nửa phải bàn chật (điện thoại sát mép khung); chưa xem trên GitHub thật/app mobile; chữ Barlow `<use>` là kỹ thuật mới trong repo (cần xem GitHub render đúng).
-  T3.3 **xong code + trang duyệt, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). `docs/style/t33/hud.svg` (333 KB: nền WebP 1.5× 211 KB + lớp HUD ~51 KB; ngân sách ~350 KB), `docs/style/t33/hud-plate.webp` (nền, file Actions sẽ nhúng), trang duyệt `docs/style/t33-hud.jpg`.
-  `assets/hud.svg`, `build_assets.py`, workflow và README CHƯA đổi (HUD v2 vẫn chạy). Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t33.py [--work DIR]` (~10 s).
-  Bố cục 830 × 340: nền = Ocean Drive chạng vạng nhìn ngang (khách sạn SEAGLASS/CORAL/LUNA/HERO/SOLANA, khe phố cắt + mặt trời dẹt ở x ≈ 481, xe chữ ký chạy làn gần, cột đèn L3 sát khung) · trên trái 3 thanh (HEALTH/ENERGY/FOCUS, giữ phép tính v2) ·
-  trên phải: ngân hàng tím + tiền mặt xanh lá, 6 sao, 5 icon bằng chứng + số + nhãn · dưới trái minimap tròn (vùng tìm kiếm đỏ khi có sao, không cảnh sát) · dưới phải dòng mục tiêu.
-  Ghi chú T3.3: (1) **Kiến trúc Actions (chưa nối)**: Actions chỉ cần gọi `hud_layer.compose(stats, plate)` với `plate` = bytes `hud-plate.webp` commit trong repo (đề xuất `data/hud-plate.webp`); nền không đổi theo số liệu. Khi duyệt xong mới sửa `build_assets.hud()` + workflow để gọi hàm này thay cho `hud()` v2 (v2 dùng Anton, Barlow, không Pricedown: vẫn đúng STYLE 5.4).
-  (2) Nền đứng yên (xe không chạy); muốn xe/neon động phải tách sprite như T2.4 (+~250 KB, Actions phải giữ sprite). Chờ chủ repo chọn. (3) Mặt tiền dùng lại bộ T1.1 (khác tổ hợp, `side=None` vì nhìn chính diện); biển CORAL đọc được; chữ `LUCHUB` dọc trên tháp HERO rất mờ ở k = .56 và nằm ngay dưới hàng sao (chưa xem kỹ ở khổ thật, có thể không đọc được).
-  (4) Scrim (ellipse tối) ở 4 góc nướng sẵn trong nền để HUD đọc được; không có HUD thì nền vẫn tự nhiên. (5) Khổ 390 px: số tiền (Anton 34/24) đọc được, nhãn thanh/số dưới icon thành kết cấu; alt text có đủ số liệu và nghĩa icon. (6) Chưa xem trên GitHub thật/app mobile.
-  Điểm yếu đã biết: xe nhỏ hơn mong đợi ở khổ 830 (200 px); vệt dầu chỉ là một vệt tối nhạt; cột đèn L3 và dòng mục tiêu gần nhau (cột nằm ngay mép trái ô mục tiêu); icon bằng chứng nằm trên mặt tiền HERO nên nền khá bận (nhờ viền mực INK mới đọc được).
-  T3.4 **xong code + trang duyệt, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). Ba SVG ở `docs/style/t34/` (vibeking 420 KB, didau 388 KB, classified 285 KB; ngân sách 450/400/300) + trang duyệt `docs/style/t34-missions.jpg`.
-  `assets/`, `build_assets.py` và README CHƯA đổi (áp phích v2 vẫn chạy). Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t34.py [--work DIR] [--only vibeking,didau,classified]` (~25 s).
-  Khung (đã chốt, không trùng nhau/mục khác): vibeKing = tủ arcade chính diện ngước lên ~5° (lệch trái 0.55 m thấy hông tủ), hook = chữ sơn tường, bio + 2 thoại + chip + MISSION 01 = bảng chữ A đứng sàn, màn hình = ảnh chụp thật luân phiên combat/boss/attract "INSERT COIN." 24 s.
-  didau = bản đồ nhìn từ trên xuống, nắng xiên + bóng lá cọ; hook trên dải tiêu đề dán bản đồ, bio bản A trên thẻ ghi chú kẻ dòng (MISSION 02), 2 thoại trên cờ giấy cắm ghim, ghim rơi + dây tự vẽ chu kỳ 16 s (t = 0 là trạng thái đủ).
-  Classified = hạ thấp góc ngang mép bàn, một đèn treo rọi nón sáng gắt; hook = biển hiệu hazard tường, TOP SECRET + dấu CLASSIFIED + ACCESS DENIED trên bìa (giữ từ v2), thoại + MISSION 03 trên thẻ giấy dựng, hai thẻ chứng cứ "???", dấu giáng xuống một lần mỗi 14 s.
-  **Chưa chắc / cần chủ repo trả lời (cuối trang duyệt):** (1) ĐỔI SỐ MISSION: vibeKing 01 · didau 02 · Classified 03 (v2: Classified là 02); (2) **trang chủ didau thật hiện KHÔNG có bản đồ 3D** (có thể README chụp bản cũ; trang hiện tại là landing có thẻ phòng mẫu, và ô bản đồ lúc chụp headless chỉ còn nền trơn vì ô gạch không tải) → ảnh in là thẻ phòng mẫu (bản đồ + thẻ hoà phiếu), chủ repo từng chọn "bản đồ 3D";
-  (3) chip "TYPESCRIPT · REALTIME" dưới ảnh in didau là chữ mới; (4) "Insert coin." xuất hiện hai nơi (bảng + màn attract); (5) biển hook "CLEARANCE REQUIRED" là hình thức mới của hook; (6) bản đồ didau là tranh tự vẽ, không phải TP.HCM thật; (7) mức chuyển động; (8) marquee vibeKing chỉ ≈ 12 px ở khổ thật.
-  Ghi chú kỹ thuật: (a) SMIL mới so với T3.1–T3.3: `stroke-dashoffset` với `pathLength="1"` (dây vẽ), `animateTransform scale` cho dấu, `feDisplacementMap` (mép dấu lem), `feColorMatrix+feBlend` (quang sai CRT), ảnh WebP làm `<image>` nằm trong overlay — **cần xem trên GitHub thật + app mobile**.
-  (b) `Cam3` cần điểm có độ sâu dương: lần đầu thảm confetti có z lớn hơn máy quay → hình bị lật khổng lồ (đã giới hạn z ≤ 1.95); đừng đặt vật sau máy quay. (c) Ảnh chụp didau lấy bằng Chrome headless swiftshader (env EGL mesa, không đụng dGPU) từ https://didau-omega.vercel.app; ảnh in chỉ cắt thẻ phòng mẫu (có avatar tròn nhỏ), KHÔNG lấy dải scooter dưới chân trang vì ở đó app gắn tên nhân vật Nobita/Doraemon/Xuka/Xeko (tên của bên thứ ba): chủ repo tự cân nhắc nếu dùng ảnh đó.
-  Điểm yếu đã biết: nền vibeKing khá tối, thảm sàn mờ; bảng chữ A hơi nghiêng chữ (nghiêng đứng ~5° do ngước lên); marquee nhỏ; didau: bản đồ nhiều chi tiết nên ở 390 px thành kết cấu, thẻ ghi chú 6 dòng sát mép dưới; Classified: nón sáng ít rõ, nửa trái tối, tag "???" chồng lên nhau một phần; chưa kiểm trên GitHub thật.
-  T3.5 **xong code + trang duyệt, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). `docs/style/t35/loadout.svg` (271 KB: nền WebP 1.5× 156 KB + vector/chữ/grain 64 KB; ngân sách ~300 KB) + trang duyệt `docs/style/t35-loadout.jpg`.
-  `assets/loadout.svg`, `build_assets.py` và README CHƯA đổi (Loadout v2 vẫn chạy). Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t35.py [--work DIR]` (~15 s).
-  Bố cục 830 × 352: tiêu đề + tab trên cùng · vòng elip + lõi tròn có kim chỉ · 4 ô theo chiều kim đồng hồ (C/C++ trên-trái, PYTHON trên-phải, TYPESCRIPT dưới-phải, LINUX dưới-trái) · tên Pricedown + chú thích Barlow hai bên · nền: dây đèn ấm (nguồn chính, góc trên-trái, ngoài khung), trăng lọt giữa hai ô trên, biển, hai tháp bên (biển hiệu hồng chập chờn), hồ bơi ngọc lam, lan can Deco.
-  Hoạt ảnh (chu kỳ 16 s, t = 0 là C/C++ sáng): ô sáng + tên/chú thích sáng lần lượt (ô khác mờ 62%), kim lõi quay; cưa: xích chạy · dao: lưỡi chính bật mở lúc tới lượt (đóng lúc 2.5–2.9 s) · súng: tia laser cyan quét · xà beng: ánh kim quét; biển hiệu hồng giật mỗi 9 s.
-  **Cần chủ repo trả lời (cuối trang duyệt):** (1) thứ tự ô; (2) "4 hướng" = 4 góc hay N/E/S/W; (3) giữ tab WEAPONS / ITEMS (ITEMS chỉ trang trí); (4) đồ vật tràn khung một chút; (5) trăng giữa hai ô trên; (6) mức chuyển động; (7) dáng cưa máy (vật khó nhận ra nhất ở khổ nhỏ); (8) chú thích Barlow ở 390 px chỉ ≈ 7 px.
-  Ghi chú kỹ thuật: (a) `solid()` cần biết góc xoay nhóm (`_rot`) để viền sáng/bóng luôn từ trên-trái; mask dùng `maskUnits=userSpaceOnUse` cục bộ. (b) Nét tối trong `Scene(raster_ink=True)` KHÔNG vào lớp màu: ống/tay cầm phải dùng màu sáng hơn lum .25 (vd. #6A58B8), nếu không biến mất. (c) Nét mực làm đặc mọi vòng nhỏ (bóng đèn r < 5): dùng r ≥ 5; song lan can nét mảnh thành vệt lem nên đã bỏ.
-  (d) SMIL mới so với các mục trước: `animateTransform rotate` nhiều đoạn có keySplines xen kẽ giữ/chạy cho kim, `stroke-dashoffset` trên đường dasharray cho xích, lưỡi dao xoay quanh trục với overshoot, `filter` blur trên tia laser — **cần xem trên GitHub thật + app mobile**.
-  Điểm yếu đã biết: cưa máy là vật yếu nhất (thân nhỏ, tay cầm lớn); súng khá trơn; nền khá tối ở vùng dưới nên sân thượng/biển chỉ lờ mờ; trăng hơi phẳng; chú thích ô mờ (62%) khó đọc hơn trên bokeh; chưa xem trên GitHub thật/app mobile.
-  T3.6 **xong code + trang duyệt, ĐÃ DUYỆT ("duyệt hết", 28/11; câu hỏi mốc không trả lời riêng → theo phương án mặc định trong trang duyệt)** (28/11, chưa commit). `docs/style/t36/radio.svg` (280 KB: nền WebP 1.5× 157 KB + vector/chữ/grain 70 KB; ngân sách ~250–300 KB) + trang duyệt `docs/style/t36-radio.jpg`.
-  `assets/poster-radio.svg`, `build_assets.py` và README CHƯA đổi (Radio v2 vẫn chạy). Chạy lại: `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t36.py [--work DIR]` (~20 s).
-  Bố cục 830 × 350: nền ngoài kính (cầu đắp qua vịnh đêm, bokeh; dãy nhà cao xa có neon hồng bên trái, neon cyan bên phải bị cột A che) · mui xe trắng + 2 đèn pha lật bật + sọc hồng/cam · táp lô (đồng hồ tốc độ/vòng tua/nhỏ, vô lăng bên trái, cửa gió phải) ·
-  mặt đài giữa-phải (2 núm, LCD hổ phách, P1–P3, khe băng + nút đẩy) · trên cùng: dải che nắng với decal "LUCHUB FM 19.11" (Pricedown), gương + thông hương cọ, kính râm trên táp lô.
-  Hoạt ảnh (chu kỳ 18 s; t = 0 là P1 HUMBLE.): LCD đổi bài mỗi 6 s (tắt 0.3 s giữa hai bài), nút preset sáng theo bài, con trỏ vạch dò quét sang mốc mới, chữ chạy tên đài · NOW PLAYING, EQ 8 cột, trục cuốn băng, kim đồng hồ, thông hương lắc, xe ngược chiều (4–7 s trong chu kỳ 12 s), đèn check chập chờn.
-  **Cần chủ repo trả lời (cuối trang duyệt):** (1) máy lệch phải khỏi trục vô lăng: giữ hay đặt đúng trục; (2) decal tên đài trên dải che nắng: giữ hay chỉ để trên LCD; (3) nhãn mới FM/ST/NOW PLAYING; (4) xe chữ ký chỉ lộ qua mui + đèn pha + sọc: có nhận ra không; (5) cảnh ngoài rất mờ: thêm chi tiết nhận ra được hay giữ mờ;
-  (6) mức chuyển động; (7) thứ tự bài P1→P2→P3 theo `radio.json`; (8) chữ LCD ở 390 px chỉ ≈ 8 px (tên bài ≈ 9 px), alt text có đủ.
-  Ghi chú kỹ thuật: (a) SMIL mới so với các mục trước: `<mask>` bao quanh `<animate cx/cy/r>` (bokeh xe), `animate height + y` (EQ), `clip-path` trên nhóm chạy chữ, `<use>` + filter blur làm quầng chữ LCD, `calcMode="discrete"` cho cửa sổ bài — **cần xem trên GitHub thật + app mobile**.
-  (b) Lớp overlay luôn nằm TRÊN nền raster nên mọi vật động phải không bị vật tĩnh che: bokeh xe dùng mask kính trừ mui xe + táp lô; kim đồng hồ đặt cao hơn mép trên vô lăng (tâm y = 262, vành lộ từ y ≈ 275). (c) Không áp quang sai màu ở LCD (STYLE 4.2 cho phép; chữ hổ phách sắc hơn nếu không có). (d) Trục cuốn băng nhỏ ở khổ thật (≈ 14 px), chủ yếu là chi tiết cận cảnh.
-  Điểm yếu đã biết: cabin tối và đơn sắc tím/hổ phách (cảnh đêm, đúng nguồn sáng nhưng ít pastel hơn banner); cảnh ngoài mờ nên khó đọc là "cầu đắp"; nhãn P1/P2/P3 ≈ 10 px; vô lăng chỉ lộ cung trên; mui xe là một mảng lavender lớn có halftone; chưa xem trên GitHub thật/app mobile.
-  **Nối asset v3 vào `assets/` (bước trước T2.5) — XONG code + commit, CHƯA push (28/11).** Chủ repo chốt 4 câu treo (đều theo mặc định):
-  (a) T2.4 giữ xe "co + dịch về điểm tụ" (STYLE mục 6 còn ghi "chạy sang phải", chưa sửa STYLE); (b) T3.3 HUD giữ nền tĩnh, không tách sprite;
-  (c) T3.4 giữ ảnh in thẻ phòng mẫu didau + đánh số vibeKing 01 · didau 02 · Classified 03; (d) T3.5 "4 hướng" = 4 góc (bản hiện tại).
-  Tên file: phương án **A** (ghi đè tên README đang dùng + `poster-didau.svg` mới). Chi tiết + số đo ở mục 5, 6.
-  **Asset v2 đã bị thay (chủ repo quyết giữ bản sao hay bỏ hẳn; hiện chỉ còn trong git):** `banner.svg`, `h-profile.svg`, `h-status.svg`, `h-missions.svg`, `h-loadout.svg`, `h-radio.svg`,
-  `poster-profile.svg`, `poster-vibeking.svg`, `poster-classified.svg`, `loadout.svg`, `poster-radio.svg`. Code v2 không còn ai gọi: `build_assets.banner/chapter/poster/loadout`, `props.figure_scene/dial_scene` (chưa xoá).
-  **Việc kế tiếp:** (1) ~~task HUD~~ **XONG 28/11** (xem "HUD v3 nối Actions" ngay trên);
-  (2) task README: trỏ `poster-didau.svg` (link repo didau), sửa alt Classified "Mission 02" → "Mission 03", alt mới theo `ALT` của từng module, thêm `?v=N` vượt cache camo;
-  (3) push (nhớ `git pull --rebase` vì Actions commit stats) rồi T2.5 / T4.2: chủ repo xem trên GitHub thật + app mobile (SMIL sprite WebP, `<use>` glyph, mask, feDisplacementMap chưa xác nhận).
-  **HUD v3 nối Actions — XONG code + commit, CHƯA push (28/11).** (1) `data/hud-plate.webp` = bản sao từng byte của `docs/style/t33/hud-plate.webp`. (2) `build_assets.hud(st)` đọc plate rồi `hud_layer.compose(st, plate)`;
-  hàm HUD v2 cũ bị thay (lấy lại: `git show a9f2b38:tools/build_assets.py`; helper `status_bar` còn trong file, không ai gọi). (3) Workflow: giữ cron `17 3 * * *`, `concurrency`, job `snake`, `pip install fonttools` như cũ;
-  chỉ thêm `data/hud-plate.webp` vào `paths` của trigger push để đổi nền thì hud dựng lại. (4) `assets/hud.svg` đã dựng lại bằng số liệu trong `data/stats.json` (143 commit, chưa chạy `fetch_stats` ở repo thật) nên README hiện HUD v3 ngay khi push.
-  Kiểm như CI: venv sạch chỉ có fonttools 4.69.1, bản sao repo KHÔNG có `tools/fonts/local/`, `python tools/fetch_stats.py luchub-19` rồi `python tools/build_assets.py` (không dùng `-I`: cờ này bỏ thư mục script khỏi `sys.path`).
-  Với đúng số liệu của lần dựng T3.3 (154 commit, 22 ngày, 972) đầu ra **giống từng byte** `docs/style/t33/hud.svg` (340 766 B). Số liệu giả, dựng qua `build_assets.py` rồi chụp bằng Chrome headless `--disable-gpu`:
-  0 commit → 0 sao, sao 1 nhấp nháy, icon vũ khí mờ, "Land 1 more commit to earn star 1." · 1 commit → 1 sao trắng · 9 commit → "Land 1 more commit to earn star 2." (số ít đúng) · 59 → 3 sao · 200 → 6 sao ĐỎ, không sao nhấp nháy, "Maximum heat. Keep your head down.".
-  **Lỗi tìm thấy khi thử và đã sửa:** `hud_layer.alt_text` viết "from 1 commits" (số nhiều sai); nay "1 commit". Dòng mục tiêu trong ảnh vốn đã đúng số ít.
-  Lưu ý: `hud_layer.G` (bộ `Glyphs`) là biến module, mỗi lần gọi `compose()` cộng dồn glyph vào `<defs>`; Actions chỉ gọi một lần mỗi tiến trình nên đúng, nhưng thử nhiều bộ số liệu thì chạy mỗi bộ một tiến trình riêng (nếu không, defs dư glyph, SVG vẫn đúng).
-  Việc chủ repo còn lại cho HUD: xem trên GitHub thật (`<use>` glyph, `<animate>` thanh chỉ số/sao); số liệu của Actions (GITHUB_TOKEN) có thể lệch số cục bộ.
+Ghi chú chi tiết T0.0–T3.7 + nối asset v3 + HUD v3 (nguyên văn, kể cả điểm yếu từng áp phích): **`docs/archive/HANDOFF-v3-notes.md`**. Quyết định của chủ repo: mục 2. Kế hoạch gốc: `docs/PLAN-v3.md`.
+
+**Trạng thái PLAN-v3 (29/11):** T0.0–T3.6 xong, chủ repo đã duyệt ("duyệt hết", 27–28/11); asset v3 + HUD v3 đã nối và đã push. T3.7 chờ duyệt. T4.1 còn (3). T4.2 xem dưới. T4.3 xong (29/11).
+
+**T4.2 — chủ repo xem trên GitHub thật (desktop + app mobile):** @@T42_RESULT@@
+
+**Còn phải xem trên GitHub thật** (kỹ thuật SMIL/SVG mới hơn bản T0.4 đã xác nhận; điền kết quả T4.2 vào đây): `<animate>` con của `<image>` + `animateTransform` trên sprite WebP + `calcMode="discrete"` cho clipPath (banner); `animate points`, `filter` blur trên `<use>`, `calcMode="spline"` (dải chương);
+chữ Barlow dạng `<use>` glyph (Safehouse, HUD, chân trang); `stroke-dashoffset` + `pathLength`, `feDisplacementMap`, `feColorMatrix`+`feBlend` (didau, Classified); `<mask>` bao `animate cx/cy/r`, `clip-path` nhóm chạy chữ (Radio); `animateTransform rotate` nhiều đoạn có `keySplines` (Loadout). Cần kiểm cả nền sáng và app mobile.
+
+**T3.7 chân trang — xong code, CHỜ DUYỆT, chưa commit** (file chưa theo dõi: `tools/art/credits.py`, `tools/art/sample_t37.py`, `docs/style/t37/credits.svg` 146 KB, `docs/style/t37-credits.jpg`; quyết định ở mục 2).
+Chưa nối `assets/credits.svg`, `build_assets.py --static`, README. Chạy lại: `curl -sL https://raw.githubusercontent.com/luchub-19/luchub-19/output/github-snake.svg -o snake.svg` rồi `CHROME=google-chrome-stable <venv>/bin/python tools/art/sample_t37.py --snake snake.svg [--work DIR]` (~25 s).
+Chữ MỚI chưa duyệt (danh đề kiểu "vai … tên", "NO COMMITS WERE HARMED IN THE MAKING OF THIS PROFILE", "THANKS FOR PLAYING", "A PRODUCTION BY", 7 hàng vai: danh sách đầy đủ ở mục 06 trang duyệt và trong archive).
+Câu cho chủ repo: (1) duyệt/bỏ từng dòng chữ mới; (2) tốc độ cuộn + dừng; (3) thêm xe đậu/người đi bộ hay giữ vắng; (4) giữ dòng `<sub>` fan-made bằng chữ thật dưới ảnh (khuyến nghị: chữ trong ảnh chỉ ≈ 7 px trên mobile); (5) hạt phim động có nặng CPU không; (6) màu ô trống ảnh rắn; (7) nối ngay trên ảnh rắn.
+
+**T4.1 — dở:** (1) README `?v=3`/alt/didau/Mission 03: xong, đã commit 29/11; (2) `tools/budget.py` cắt `?v=N`/`#anchor`: xong, đạt ngân sách;
+(3) alt text và preview 390 px/nền sáng cho bản v3 chưa có ghi nhận trọn vẹn ngoài kiểm 28/11 (mục 6).
+
+**Bẫy kỹ thuật còn giá trị** (rút từ ghi chú cũ):
+- Lớp SMIL/overlay luôn nằm TRÊN nền raster → vật động không được bị vật tĩnh che; muốn che phải tách sprite/lớp (`anim.py`: sprite = hiệu hai khung đã hậu kỳ). Banner: thứ tự cố định mây < mặt nạ < cọ xa < xe < cọ gần.
+- Chrome headless vẽ sai khung thấp (~112 px ra gần đen): render khung ≥ 320 px rồi cắt. Dùng `google-chrome-stable`; `preview.py` cần symlink `google-chrome`.
+- SMIL `values`/`keyTimes` phải có mốc đầu 0 và cuối 1, sai thì trình duyệt bỏ cả animation.
+- Pricedown (EULA): chỉ ở `tools/fonts/local/`, không commit, không dùng trong Actions, một path mỗi chuỗi, không bộ glyph rời. Barlow/Anton (OFL) có thể dùng `Glyphs` `<use>`; mỗi cỡ chữ thêm một bộ glyph vào `<defs>` (giữ ≤ 2 cỡ).
+- `hud_layer.G` là biến module, cộng dồn glyph mỗi lần `compose()`: thử nhiều bộ số liệu thì mỗi bộ một tiến trình.
+- `Cam3` (missions.py) cần điểm có độ sâu dương: đừng đặt vật sau máy quay. `geom.n` chỉ 1 chữ số thập phân → hệ số ma trận dùng `nf` 5 chữ số.
+- `Scene(raster_ink=True)`: nét tối không vào lớp màu (màu ống/tay cầm phải sáng hơn lum .25); vòng nhỏ r < 5 bị nét mực làm đặc; nét song mảnh thành vệt lem.
+- Neon: `neon.sign` ở k ≈ 0.5 bị raceway che chữ (dùng chữ hộp đèn); biển cần panel tối phía sau; biển blade vẽ chính diện.
+- Ảnh didau lấy bằng Chrome headless swiftshader (EGL mesa, không đụng dGPU) từ https://didau-omega.vercel.app; không dùng dải scooter chân trang (tên nhân vật của bên thứ ba).
+- Ngân sách: banner ≤ 1 MiB (chừa chỗ SMIL), mỗi áp phích ≈ 270–430 KB, dải chương ≤ 60 KB. `car3d` sinh id gradient có `id()` nên SVG xe khác nhau mỗi lần chạy (vô hại).
+- Sửa ảnh mà trang vẫn hiện bản cũ: thêm/tăng `?v=N` vào URL ảnh trong README (camo cache).
+
+**Điểm yếu đã biết (chi tiết từng task ở archive):** chữ nhỏ ở 390 px thành kết cấu (dòng phụ dải chương ≈ 6 px, chú thích Loadout ≈ 7 px, LCD Radio ≈ 8 px, marquee vibeKing ≈ 12 px, terminal Safehouse); sprite xe/cọ banner hơi mềm khi phóng; xe HUD nhỏ (200 px);
+vibeKing nền tối; cưa máy là vật yếu nhất của Loadout; cabin Radio tối + cảnh ngoài mờ; Classified nón sáng ít rõ; ảnh in didau là thẻ phòng mẫu (trang chủ didau thật không có bản đồ 3D); chip "TYPESCRIPT · REALTIME" là chữ mới.
+
+**Việc treo khác:**
+- `docs/STYLE.md` mục 6 còn ghi xe "chạy sang phải"; T2.4 làm "co + dịch về điểm tụ" và chủ repo đã chốt (28/11): STYLE chưa sửa.
+- Code v2 không ai gọi: `build_assets.banner/chapter/poster/loadout` (+ `status_bar`), `props.figure_scene/dial_scene`; asset v2 chỉ còn trong git. Chủ repo quyết giữ hay bỏ.
+- Ảnh rắn (nhánh `output`, job snake trong `update.yml`) có nền TRONG SUỐT và ô trống `#2A1160` gần như mất trên GitHub tối: chưa sửa.
+- Sửa `data/radio.json` thì chạy lại `--static --only radio` ở máy chủ repo (decal Pricedown, Actions không dựng được).
 - REFERENCES còn yếu: chưa có toàn văn review IGN/Eurogamer/GameSpot. Nếu chủ repo dán đoạn về HUD/điện thoại thì nâng độ tin cậy. Chưa xem được nội dung ảnh "Vice City Postcard" (chủ repo mở tay, không tải vào repo).
-- Đã xác nhận SMIL chạy trên GitHub thật. Vẫn cần kiểm tra nền sáng và app mobile.
 - **Chương Safehouse (rice chính) — CHỜ.** Rice chính nằm ở laptop, nhiều lớp, chưa có repo chính thức; ảnh thật chưa có. Một lần đã đưa áp phích từ PC (Mint LTS, ít tùy biến) lên với câu "rebuilt by hand" → sai, đã gỡ. Đừng đưa lại ảnh PC này.
   Chỉ làm khi có (a) ảnh thật đã làm sạch từ laptop và (b) chủ repo mô tả. Không link `sway-ultricing` như thể nó là toàn bộ rice; không link repo `rice` (riêng tư).
 - Nếu GitHub không hiển thị tốt SMIL/mix: phương án dự phòng là xuất GIF hoặc ảnh tĩnh cho phần quan trọng (chưa làm).
-- Nếu sửa ảnh mà trang vẫn hiện bản cũ: thêm `?v=N` vào URL ảnh trong README (camo cache).
