@@ -173,8 +173,14 @@ tên đài radio trong game, app trên điện thoại, font logo. Dùng màu v�
 ## 5. Kiến trúc hiện tại
 ```
 README.md                 HTML thuần (div/img/table), ảnh tương đối assets/*.svg + ảnh rắn từ nhánh output
-assets/*.svg              SINH RA TỰ ĐỘNG — đừng sửa tay
-tools/build_assets.py     Điều phối: ghép cảnh (banner, chapter, hud, poster, loadout) và ghi SVG.
+assets/*.svg              SINH RA TỰ ĐỘNG — đừng sửa tay. Hai nguồn (từ 28/11):
+                            PHẦN TĨNH v3 (11 file README dùng + `poster-didau.svg`): dựng ở MÁY CHỦ REPO bằng `build_assets.py --static` rồi commit; Actions không đụng.
+                            PHẦN ĐỘNG (`hud.svg`, hiện vẫn HUD v2): Actions dựng lại hằng ngày bằng `build_assets.py` (mặc định).
+tools/build_assets.py     Điều phối. Mặc định = chỉ phần động (`hud(stats)`), chỉ cần fonttools, không Pricedown/numpy/Pillow/Chrome → workflow không phải sửa.
+                          `--static [--work DIR] [--only banner,chapters,profile,missions,loadout,radio]` = 12 SVG v3, import muộn thư viện tools/art/
+                          (banner: `sample_t24.Maker` + `build_banner()`; dải: `chapters.build(STRIPS[k])`; còn lại `safehouse/arcade/atlas/dossier/loadout/radio.build()`).
+                          Thiếu `tools/fonts/local/Pricedown Bl.otf` thì `--static` dừng mã 1 (không rơi về Anton). Cache mặc định `~/.cache/luchub-19/static`.
+                          Hàm v2 `banner()`, `chapter()`, `poster()`, `loadout()` (và `figure_scene`/`dial_scene` trong props) còn trong code nhưng KHÔNG còn ai gọi (chủ repo quyết giữ/bỏ).
 tools/art/                Thư viện vẽ (T0.3, tách nguyên văn từ build_assets): palette, geom, text (fontTools → path), sky, street, palm, car, props.
                           Chưa có deco/neon (thuộc T1.x). Import tương đối; chạy `python3 tools/build_assets.py` như cũ.
                           T0.4 thêm: `scene.py` (Scene 4 lượt col/sh/em/ln), `post.py` (bloom, halftone, viền mực raster, quang sai, LUT 3D, vignette, grain),
@@ -206,7 +212,7 @@ tools/art/                Thư viện vẽ (T0.3, tách nguyên văn từ build_
                           `ocean.py` (cảnh banner: `buildings()`, `build()` trả danh sách lớp + thứ tự ghép, `compose()`; toạ độ thế giới mét, xem docstring);
                           `sample_t23.py` (sinh `docs/style/t23-banner.jpg` + `-sheet.jpg`; `--svg out.svg` ra SVG tĩnh nền WebP 1.5× + tagline path; `--keep DIR` giữ cache render).
                           T2.4 thêm: `anim.py` (`Stage` cache lớp theo nội dung SVG + cache lớp bẻ phối cảnh; `diff_rgba` tách sprite alpha từ HIỆU hai khung đã hậu kỳ; `crop`, `encode_rgba`, `image_el`, `frame_png` chụp SVG ở mốc t bằng setCurrentTime),
-                          `sample_t24.py` (sinh `docs/style/t24-banner.svg` + `t24-frames.jpg`). Sửa thêm `ocean.build(skip=, sky_key=, sign_state=, win_on=, cloud_only=)` + `build_sky()` và chế độ `Line.mode="off"` trong `neon.py`: chỉ THÊM tham số, đầu ra mặc định giống từng byte bản T2.3 (đã so SVG 17 lớp).
+                          `sample_t24.py` (sinh `docs/style/t24-banner.svg` + `t24-frames.jpg`; `build_banner(mk)` tách từ `main()` ngày 28/11 để `build_assets --static` gọi lại). Sửa thêm `ocean.build(skip=, sky_key=, sign_state=, win_on=, cloud_only=)` + `build_sky()` và chế độ `Line.mode="off"` trong `neon.py`: chỉ THÊM tham số, đầu ra mặc định giống từng byte bản T2.3 (đã so SVG 17 lớp).
                           T3.1 thêm: `chapters.py` (`Strip`, `STRIPS` 01–05, `ALTS` 05B/05C; mỗi dải = hàm `draw_0N(s)` vẽ vào `Scene(raster_ink=True)` trả `Parts(defs, overlay, ui, odefs, notes)`;
                           `render_plate()` render khung 830×320 rồi cắt 104 (Chrome headless sai khung thấp) + hậu kỳ; `build()` chọn chất lượng WebP để cả SVG ≤ 58 KB),
                           `sample_t31.py` (sinh `docs/style/t31/h-0N.svg` + `docs/style/t31-chapters.jpg`). `render.embed_svg` thêm tham số `grain_size` (mặc định 128, đầu ra cũ không đổi).
@@ -236,20 +242,39 @@ CLAUDE.md                 Luật cho AI trong repo này
 ```
 Chạy cục bộ (máy không có fontTools sẵn):
 ```
-python3 -m venv /tmp/v && /tmp/v/bin/pip install fonttools
-cd ~/luchub-19-profile
+python3 -m venv /tmp/v && /tmp/v/bin/pip install fonttools pillow numpy
+cd ~/linktink/luchub-19
 python3 tools/fetch_stats.py luchub-19          # dùng `gh auth token`
-/tmp/v/bin/python tools/build_assets.py
+/tmp/v/bin/python tools/build_assets.py         # phần động (hud.svg), giống Actions
+CHROME=google-chrome-stable /tmp/v/bin/python tools/build_assets.py --static   # phần tĩnh v3, ~10 phút lần đầu (banner ~8 phút), có cache
 python3 tools/preview.py 0,2.4,6,12 /tmp/preview.png   # bảng 4 mốc, khổ 390px, nền trắng (xem bằng Read)
 python3 tools/budget.py                        # kiểm ngân sách: cả trang ≤ 5 MB, banner ≤ 1 MB
 ```
+`preview.py` gọi cứng `google-chrome`; máy chủ repo chỉ có `google-chrome-stable` → đặt một symlink tên `google-chrome` vào PATH tạm khi chạy.
+Sửa `data/radio.json` thì phải chạy lại `--static --only radio` ở máy chủ repo (radio v3 có decal Pricedown nên là asset tĩnh; trigger `paths: data/radio.json` của workflow giờ chỉ dựng lại hud).
 Lưu ý khi chạy Actions: số liệu Actions (GITHUB_TOKEN) có thể lệch số cục bộ vì quyền xem đóng góp riêng tư khác nhau;
 sau mỗi lần push, Actions sẽ ghi đè `assets/hud.svg` — luôn `git pull --rebase` trước khi push.
 Workflow có `concurrency` để hai lượt chạy không tranh nhánh `output`/`main`.
 
-## 6. Hiện trạng (kết thúc session 2026-11-27)
-**Trên profile công khai (README, theo thứ tự):** banner → 01 PLAYER ONE (hồ sơ) → 02 PLAYER STATUS (HUD) → 03 MISSIONS (vibeKing + Classified) → 04 LOADOUT → 05 RADIO → ảnh rắn + dòng "fan-made, không liên kết Rockstar/Take-Two".
-Tất cả theo kiểu áp phích/cảnh nhiều lớp (nền + hình cắt tiền cảnh + hook + bio + thoại), không còn hộp thẻ giống nhau.
+## 6. Hiện trạng (cập nhật 2026-11-28, sau khi nối asset v3; CHƯA push)
+**README (chưa sửa, theo thứ tự):** banner → 01 PLAYER ONE → 02 PLAYER STATUS (HUD) → 03 MISSIONS (vibeKing + Classified) → 04 LOADOUT → 05 RADIO → ảnh rắn + dòng fan-made.
+Asset v3 đã ghi ĐÈ đúng tên README dùng (phương án A chủ repo chọn 28/11), nên README hiện ra v3 ngay khi push, trừ HUD (vẫn v2) và didau (file mới, README chưa trỏ tới).
+
+| File (v3, dựng bằng `--static`) | Nguồn đã duyệt | Dung lượng |
+|---|---|---|
+| `banner.svg` | T2.4 (Ocean Drive nhìn bắc, xe co + dịch về điểm tụ) | 903 KB |
+| `h-profile` / `h-status` / `h-missions` / `h-loadout` / `h-radio.svg` | T3.1 dải 01–05 (05 = bản A micro + ON AIR) | 55–57 KB mỗi dải |
+| `poster-profile.svg` | T3.2 Safehouse | 378 KB |
+| `poster-vibeking.svg` / `poster-didau.svg` / `poster-classified.svg` | T3.4 (MISSION 01 / 02 / 03) | 420 / 388 / 285 KB |
+| `loadout.svg` | T3.5 vòng chọn vũ khí, 4 góc | 271 KB |
+| `poster-radio.svg` | T3.6 mặt đài trong xe | 280 KB |
+| `hud.svg` | **vẫn v2** (Actions); HUD v3 nối ở task sau | 142 KB |
+
+Kiểm 28/11: khung t = 0 và t = 5 so với bản trong `docs/style/t*/`: 10 file khớp tuyệt đối; banner sai số TB 1.3/255 (max 30, 4 px > 20; nhiễu mã hoá do render lại từ đầu, đủ 28 ảnh), Safehouse TB 0.33/255.
+`budget.py`: trang 2.96 MB (+ didau 0.38 MB khi README trỏ tới = 3.35 MB; HUD v3 thêm ~0.19 MB), banner 903 KB ≤ 1 MiB: đạt. `preview.py` sáng/tối: hiển thị đúng.
+Chế độ mặc định đã thử trong bản sao sạch không có Pricedown, venv chỉ fonttools: chỉ ghi `hud.svg` (giống hệt bản đã commit); `--static` dừng mã 1.
+
+**Bảng v2 cũ (đã bị thay, lấy lại bằng `git show 9a1aa20:assets/<file>`):**
 
 | File | Nội dung |
 |---|---|
@@ -394,6 +419,15 @@ Hook "Hold the last line" lấy từ menu game vibeKing.
   Ghi chú kỹ thuật: (a) SMIL mới so với các mục trước: `<mask>` bao quanh `<animate cx/cy/r>` (bokeh xe), `animate height + y` (EQ), `clip-path` trên nhóm chạy chữ, `<use>` + filter blur làm quầng chữ LCD, `calcMode="discrete"` cho cửa sổ bài — **cần xem trên GitHub thật + app mobile**.
   (b) Lớp overlay luôn nằm TRÊN nền raster nên mọi vật động phải không bị vật tĩnh che: bokeh xe dùng mask kính trừ mui xe + táp lô; kim đồng hồ đặt cao hơn mép trên vô lăng (tâm y = 262, vành lộ từ y ≈ 275). (c) Không áp quang sai màu ở LCD (STYLE 4.2 cho phép; chữ hổ phách sắc hơn nếu không có). (d) Trục cuốn băng nhỏ ở khổ thật (≈ 14 px), chủ yếu là chi tiết cận cảnh.
   Điểm yếu đã biết: cabin tối và đơn sắc tím/hổ phách (cảnh đêm, đúng nguồn sáng nhưng ít pastel hơn banner); cảnh ngoài mờ nên khó đọc là "cầu đắp"; nhãn P1/P2/P3 ≈ 10 px; vô lăng chỉ lộ cung trên; mui xe là một mảng lavender lớn có halftone; chưa xem trên GitHub thật/app mobile.
+  **Nối asset v3 vào `assets/` (bước trước T2.5) — XONG code + commit, CHƯA push (28/11).** Chủ repo chốt 4 câu treo (đều theo mặc định):
+  (a) T2.4 giữ xe "co + dịch về điểm tụ" (STYLE mục 6 còn ghi "chạy sang phải", chưa sửa STYLE); (b) T3.3 HUD giữ nền tĩnh, không tách sprite;
+  (c) T3.4 giữ ảnh in thẻ phòng mẫu didau + đánh số vibeKing 01 · didau 02 · Classified 03; (d) T3.5 "4 hướng" = 4 góc (bản hiện tại).
+  Tên file: phương án **A** (ghi đè tên README đang dùng + `poster-didau.svg` mới). Chi tiết + số đo ở mục 5, 6.
+  **Asset v2 đã bị thay (chủ repo quyết giữ bản sao hay bỏ hẳn; hiện chỉ còn trong git):** `banner.svg`, `h-profile.svg`, `h-status.svg`, `h-missions.svg`, `h-loadout.svg`, `h-radio.svg`,
+  `poster-profile.svg`, `poster-vibeking.svg`, `poster-classified.svg`, `loadout.svg`, `poster-radio.svg`. Code v2 không còn ai gọi: `build_assets.banner/chapter/poster/loadout`, `props.figure_scene/dial_scene` (chưa xoá).
+  **Việc kế tiếp:** (1) task HUD: `build_assets.hud()` → `hud_layer.compose(stats, plate)` với plate commit trong repo (đề xuất `data/hud-plate.webp`), có thể phải sửa workflow;
+  (2) task README: trỏ `poster-didau.svg` (link repo didau), sửa alt Classified "Mission 02" → "Mission 03", alt mới theo `ALT` của từng module, thêm `?v=N` vượt cache camo;
+  (3) push (nhớ `git pull --rebase` vì Actions commit stats) rồi T2.5 / T4.2: chủ repo xem trên GitHub thật + app mobile (SMIL sprite WebP, `<use>` glyph, mask, feDisplacementMap chưa xác nhận).
 - REFERENCES còn yếu: chưa có toàn văn review IGN/Eurogamer/GameSpot. Nếu chủ repo dán đoạn về HUD/điện thoại thì nâng độ tin cậy. Chưa xem được nội dung ảnh "Vice City Postcard" (chủ repo mở tay, không tải vào repo).
 - Đã xác nhận SMIL chạy trên GitHub thật. Vẫn cần kiểm tra nền sáng và app mobile.
 - **Chương Safehouse (rice chính) — CHỜ.** Rice chính nằm ở laptop, nhiều lớp, chưa có repo chính thức; ảnh thật chưa có. Một lần đã đưa áp phích từ PC (Mint LTS, ít tùy biến) lên với câu "rebuilt by hand" → sai, đã gỡ. Đừng đưa lại ảnh PC này.
