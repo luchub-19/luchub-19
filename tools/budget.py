@@ -28,7 +28,10 @@ def local_refs(readme_text):
     """Các đường dẫn cục bộ README tham chiếu, theo thứ tự xuất hiện, không trùng."""
     seen, out = set(), []
     for ref in REF_RE.findall(readme_text):
-        if ref.startswith(REMOTE_PREFIXES) or ref in seen:
+        if ref.startswith(REMOTE_PREFIXES):
+            continue
+        ref = ref.split("?", 1)[0].split("#", 1)[0]  # bỏ ?v=N (vượt cache camo) và #anchor
+        if ref in seen:
             continue
         seen.add(ref)
         out.append(ref)
