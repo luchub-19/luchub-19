@@ -262,9 +262,9 @@ sau mỗi lần push, Actions sẽ ghi đè `assets/hud.svg` — luôn `git pull
 Workflow có `concurrency` để hai lượt chạy không tranh nhánh `output`/`main`.
 
 ## 6. Hiện trạng (cập nhật 2026-11-29)
-**Trên GitHub (`origin/main` = `e793541`, đã push):** 12 SVG v3 trong `assets/` (ghi đè đúng tên v2; `poster-didau.svg` là file mới) + HUD v3 do Actions dựng hằng ngày (nền `data/hud-plate.webp` + `hud_layer.compose`).
+**Trên GitHub (`origin/main` = `18c3d39` (+ commit ghi dòng này), đã push 29/11):** 12 SVG v3 trong `assets/` (ghi đè đúng tên v2; `poster-didau.svg` là file mới) + HUD v3 do Actions dựng hằng ngày (nền `data/hud-plate.webp` + `hud_layer.compose`).
 Dung lượng đo 29/11: `assets/*.svg` tổng 3 625 493 B (3,46 MiB, ngân sách ≤ 5 MB), banner 924 705 B (903 KiB, ngân sách ≤ 1 MiB): đạt.
-**README (commit 29/11, chưa push):** `?v=3` trên 13 ảnh, alt mới theo từng áp phích, link didau (Mission 02), Classified → "Mission 03". `tools/budget.py` (đã cắt `?v=`/`#`) đo 29/11: tổng 3 544,5 KB, đạt.
+**README (commit 29/11, đã push):** `?v=3` trên 13 ảnh, alt mới theo từng áp phích, link didau (Mission 02), Classified → "Mission 03". `tools/budget.py` (đã cắt `?v=`/`#`) đo 29/11: tổng 3 544,5 KB, đạt.
 Chưa vào `assets/`: chân trang T3.7 (xem mục 8).
 
 | File (v3, dựng bằng `--static`, trừ `hud.svg`) | Nguồn đã duyệt | Dung lượng |
