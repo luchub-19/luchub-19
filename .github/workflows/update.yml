@@ -6,7 +6,7 @@ on:
   workflow_dispatch:           # bấm tay trong tab Actions
   push:
     branches: [main]
-    paths: ["tools/**", "data/radio.json"]
+    paths: ["tools/**", "data/radio.json", "data/hud-plate.webp"]
 
 permissions:
   contents: write

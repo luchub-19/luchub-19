@@ -3,7 +3,7 @@
 
 Chữ được chuyển thành đường vẽ (path) nên hiển thị đúng trên GitHub mà không cần font.
 Hai chế độ:
-    python3 tools/build_assets.py            PHẦN ĐỘNG (GitHub Actions, hằng ngày): chỉ ghi assets/hud.svg từ data/stats.json.
+    python3 tools/build_assets.py            PHẦN ĐỘNG (GitHub Actions, hằng ngày): chỉ ghi assets/hud.svg = data/hud-plate.webp + lớp HUD từ data/stats.json (art/hud_layer.py).
                                              Chỉ cần fonttools; không Pricedown, không numpy/Pillow/Chrome.
     CHROME=google-chrome-stable <venv>/bin/python tools/build_assets.py --static [--work DIR] [--only banner,chapters,...]
                                              PHẦN TĨNH v3 (CHỈ ở máy chủ repo, rồi commit): banner, 5 dải chương, Safehouse,
@@ -26,6 +26,7 @@ from art.street import skyline, lamp
 from art.palm import palm
 from art.car import car
 from art.props import padlock, figure_scene, dial_scene
+from art import hud_layer   # HUD v3: chỉ cần fonttools + Barlow/Anton (OFL)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
@@ -207,64 +208,10 @@ def status_bar(x, y, w, pct, col1, col2, icon, label, val, gid):
 
 
 def hud(st):
-    W, H, HOR = 830, 340, 214
-    s = stars_for(st["commits30"])
-    health = round(st["active_days30"] / 30 * 100)
-    energy = min(100, round(st["year_contributions"] / 1000 * 100))
-    focus = round(100 * st["repos_touched30"] / max(1, st["public_repos"]))
-    cash = f"${st['year_contributions'] * 10:,}"
-    earned = f"+${st['commits30'] * 10:,}"
-    nxt = next((t for t in THRESHOLDS if st["commits30"] < t), None)
-    objective = (f"Land {nxt - st['commits30']} more commits to earn star {s + 1}." if nxt else "Maximum heat. Keep your head down.")
-
-    starsvg = ""
-    for i in range(6):
-        on = i < s
-        anim = (f'<animate attributeName="fill" values="{CREAM};{PINK};{CYAN};{CREAM}" dur="1.6s" begin="{i * 0.12:.2f}s" repeatCount="indefinite"/>' if on else "")
-        starsvg += (f'<path d="{star_path(620 + i * 33, 92, 14)}" fill="{CREAM if on else "none"}" stroke="{CREAM}" stroke-width="2" '
-                    f'stroke-opacity="{1 if on else .4}">{anim}</path>')
-    blips = "".join(f'<circle cx="{92 + dx}" cy="{256 + dy}" r="3.2" fill="{c}"><animate attributeName="opacity" values="1;.1;1" dur="{d}s" repeatCount="indefinite"/></circle>'
-                    for dx, dy, c, d in [(24, -26, PINK, 3), (-30, 14, GOLD, 4), (8, 34, CYAN, 3.5), (-12, -38, ORANGE, 5)])
-    lanes = "".join(f'<line x1="415" y1="{HOR}" x2="{x}" y2="{H}" stroke="{CREAM}" stroke-opacity=".10"/>' for x in range(-300, 1200, 150))
-    ow = SEMI.width(objective, 17, 1) + 36
-    body = f"""
-<defs>{DEFS_COMMON}
- <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0328"/><stop offset=".5" stop-color="#6A2399"/><stop offset=".85" stop-color="#E8507A"/><stop offset="1" stop-color="#FF9A5A"/></linearGradient>
- <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1260"/><stop offset="1" stop-color="#07021A"/></linearGradient>
- <linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".55"/></linearGradient>
- <clipPath id="rd"><circle cx="92" cy="256" r="60"/></clipPath>
- <clipPath id="frame"><rect width="{W}" height="{H}" rx="14"/></clipPath>
-</defs>
-<g clip-path="url(#frame)">
-<rect width="{W}" height="{HOR}" fill="url(#hsky)"/>{clouds(W, 30, HOR - 50, 9)}
-<g opacity=".6">{skyline(0, 830, HOR, 31, 90, fill="#7A2F9E", wins=False)}</g>
-{skyline(0, 830, HOR, 5, 60)}
-<rect y="{HOR}" width="{W}" height="{H - HOR}" fill="url(#road)"/>{lanes}
-<g stroke="{GOLD}" stroke-width="3" stroke-dasharray="14 18" opacity=".7"><line x1="415" y1="{HOR}" x2="415" y2="{H}"><animate attributeName="stroke-dashoffset" values="0;-32" dur=".6s" repeatCount="indefinite"/></line></g>
-{palm(790, H + 20, 40, 120, 1.0, True, -1)}
-<rect width="{W}" height="{H}" fill="url(#vig)"/>
-<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".12"/>
-</g>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="13" fill="none" stroke="{CREAM}" stroke-opacity=".18"/>
-{status_bar(22, 36, 190, health, HOT, PINK, ICON_HEART, "HEALTH", f"{st['active_days30']}/30 DAYS", "g1")}
-{status_bar(22, 76, 190, energy, CYAN, "#7BA7FF", ICON_BOLT, "ENERGY", f"{st['year_contributions']:,} / YEAR", "g2")}
-{status_bar(22, 116, 190, focus, "#B58CFF", PURPLE, "eye", "FOCUS", f"{st['repos_touched30']}/{st['public_repos']} REPOS", "g3")}
-{T(ANTON, cash, 40, 808, 52, CREAM, "end", 2, 'stroke="#0B0320" stroke-width="3" paint-order="stroke"')}
-{T(ANTON, earned, 22, 808, 78, CYAN, "end", 2, 'stroke="#0B0320" stroke-width="2.5" paint-order="stroke"')}
-{starsvg}
-{T(BOLD, f"{st['commits30']} COMMITS / 30 DAYS", 12, 808, 130, CREAM, "end", 2, 'opacity=".85"')}
-<circle cx="92" cy="256" r="64" fill="{INK}" stroke="{CREAM}" stroke-width="3"/>
-<g clip-path="url(#rd)"><circle cx="92" cy="256" r="60" fill="#2A0F5E"/>
- <circle cx="92" cy="256" r="40" fill="none" stroke="{CREAM}" stroke-opacity=".2"/><circle cx="92" cy="256" r="20" fill="none" stroke="{CREAM}" stroke-opacity=".2"/>
- <path d="M32,256H152M92,196V316" stroke="{CREAM}" stroke-opacity=".2"/>
- <path d="M92,256 L92,196 A60,60 0 0 1 120,203Z" fill="url(#sweep)"><animateTransform attributeName="transform" type="rotate" values="0 92 256;360 92 256" dur="4s" repeatCount="indefinite"/></path>{blips}</g>
-<path d="M92,246 l7,15 l-7,-4 l-7,4Z" fill="{GOLD}"/>{T(BOLD, "N", 11, 92, 190, CREAM, "middle")}
-<rect x="{n(415 - ow / 2 + 60)}" y="296" width="{n(ow)}" height="30" rx="4" fill="{INK}" fill-opacity=".72"/>
-<rect x="{n(415 - ow / 2 + 60)}" y="296" width="4" height="30" fill="{GOLD}"/>
-{T(SEMI, objective, 17, 415 + 60, 317, CREAM, "middle", 1)}
-{T(REG, f"Auto-updated {st['updated']} • health = active days • energy = contributions / 1000 • focus = repos touched • cash = contributions x $10 • stars = commits (30d)", 9.5, 415, 334, CREAM, "middle", 0, 'opacity=".45"')}
-"""
-    write("hud.svg", svg(W, H, body, f"Player HUD: {s} wanted stars, {st['commits30']} commits in 30 days"))
+    """HUD v3 (T3.3): nền raster đã duyệt `data/hud-plate.webp` (dựng ở máy chủ repo, không đổi theo số liệu) + lớp HUD vector theo số liệu.
+    Chỉ fontTools + Barlow/Anton: Actions chạy được. HUD v2 cũ (cảnh phố vẽ tay + status_bar) xem `git show a9f2b38:tools/build_assets.py`."""
+    plate = (ROOT / "data" / "hud-plate.webp").read_bytes()
+    write("hud.svg", hud_layer.compose(st, plate))
 
 
 # =============================================================================

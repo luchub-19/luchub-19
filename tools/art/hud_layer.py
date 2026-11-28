@@ -207,7 +207,7 @@ def hud_layer(st: dict) -> str:
 def alt_text(st: dict) -> str:
     s = stars_for(st["commits30"])
     return (f"Player HUD over an Ocean Drive dusk scene with a white sports car driving past Art Deco hotels. {s} of 6 wanted stars from "
-            f"{st['commits30']} commits in the last 30 days. Health bar: {st['active_days30']} of 30 active days. Energy bar: {st['year_contributions']:,} contributions this year. "
+            f"{st['commits30']} commit{'' if st['commits30'] == 1 else 's'} in the last 30 days. Health bar: {st['active_days30']} of 30 active days. Energy bar: {st['year_contributions']:,} contributions this year. "
             f"Focus bar: {st['repos_touched30']} of {st['public_repos']} public repos touched. Bank = contributions x $10, cash = recent commits x $10. "
             f"Evidence icons: CCTV = active days, face = repos touched, clothes = public repos, car = yearly contributions, weapon = commits.")
 

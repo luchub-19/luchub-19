@@ -1,6 +1,6 @@
 # HANDOFF — README profile GTA VI (đọc file này trước khi sửa)
 
-Repo: `luchub-19/luchub-19` (công khai). Thư mục máy: `~/luchub-19-profile`. Cập nhật lần cuối: 2026-11-28 (T3.6).
+Repo: `luchub-19/luchub-19` (công khai). Thư mục máy: `~/luchub-19-profile`. Cập nhật lần cuối: 2026-11-28 (HUD v3 nối Actions).
 File này là nguồn sự thật cho các session sau. Đọc xong là biết: mục tiêu, đã quyết gì, đã làm gì, sai ở đâu, làm gì tiếp.
 
 ## 1. Mục tiêu và ràng buộc của chủ repo
@@ -175,8 +175,9 @@ tên đài radio trong game, app trên điện thoại, font logo. Dùng màu v�
 README.md                 HTML thuần (div/img/table), ảnh tương đối assets/*.svg + ảnh rắn từ nhánh output
 assets/*.svg              SINH RA TỰ ĐỘNG — đừng sửa tay. Hai nguồn (từ 28/11):
                             PHẦN TĨNH v3 (11 file README dùng + `poster-didau.svg`): dựng ở MÁY CHỦ REPO bằng `build_assets.py --static` rồi commit; Actions không đụng.
-                            PHẦN ĐỘNG (`hud.svg`, hiện vẫn HUD v2): Actions dựng lại hằng ngày bằng `build_assets.py` (mặc định).
-tools/build_assets.py     Điều phối. Mặc định = chỉ phần động (`hud(stats)`), chỉ cần fonttools, không Pricedown/numpy/Pillow/Chrome → workflow không phải sửa.
+                            PHẦN ĐỘNG (`hud.svg` = HUD v3 từ 28/11): Actions dựng lại hằng ngày bằng `build_assets.py` (mặc định) = nền `data/hud-plate.webp` + lớp HUD theo số liệu.
+tools/build_assets.py     Điều phối. Mặc định = chỉ phần động: `hud(stats)` đọc `data/hud-plate.webp` rồi gọi `art.hud_layer.compose(stats, plate)`. Chỉ cần fonttools + Barlow/Anton (OFL),
+                          không Pricedown/numpy/Pillow/Chrome (đã kiểm 28/11: import `build_assets` trong venv chỉ có fonttools, `sys.modules` không có numpy/PIL; chạy được khi thiếu `tools/fonts/local/`).
                           `--static [--work DIR] [--only banner,chapters,profile,missions,loadout,radio]` = 12 SVG v3, import muộn thư viện tools/art/
                           (banner: `sample_t24.Maker` + `build_banner()`; dải: `chapters.build(STRIPS[k])`; còn lại `safehouse/arcade/atlas/dossier/loadout/radio.build()`).
                           Thiếu `tools/fonts/local/Pricedown Bl.otf` thì `--static` dừng mã 1 (không rơi về Anton). Cache mặc định `~/.cache/luchub-19/static`.
@@ -221,7 +222,7 @@ tools/art/                Thư viện vẽ (T0.3, tách nguyên văn từ build_
                           Chỉ THÊM tham số, mặc định giữ đầu ra cũ: `laptop.sticker_label(fine=)`, `laptop.laptop(cursor=, clock=)` (+ `Info.extra` screen_mat/term_origin/cursor), `laptop.terminal(cursor=)` trả toạ độ con trỏ,
                           `desk.phone(clock=)`, `desk.sticky_note(size=)`, `blinds.window(view=callable)`.
                           T3.3 thêm: `hud3.py` (NỀN cảnh phố ngang, `render_plate()` cần Chrome + numpy, chạy ở máy chủ repo; hằng `SUN_X/BASE/CAR_*` ở đầu file) và `hud_layer.py` (lớp HUD vector + `compose(stats, plate_bytes)`;
-                          CHỈ cần fontTools + Barlow/Anton, đã kiểm không import numpy/Pillow/Chrome nên GitHub Actions chạy được; có `Glyphs` `<use>` riêng để khỏi kéo `safehouse.py`), `sample_t33.py` (sinh `docs/style/t33/hud.svg`, `hud-plate.webp` + `docs/style/t33-hud.jpg`).
+                          CHỈ cần fontTools + Barlow/Anton, đã kiểm không import numpy/Pillow/Chrome nên GitHub Actions chạy được (ĐÃ NỐI vào `build_assets.hud()` ngày 28/11); có `Glyphs` `<use>` riêng để khỏi kéo `safehouse.py`), `sample_t33.py` (sinh `docs/style/t33/hud.svg`, `hud-plate.webp` + `docs/style/t33-hud.jpg`).
                           T3.4 thêm: `missions.py` (dùng chung: `Cam3` máy quay pinhole thật hướng bất kỳ → ngước lên / nhìn xuống / ngang mép bàn, `affine`/`matrix` đặt khung phẳng lên mặt 3D, `poly`, `kicker`, `chip`; hệ số ma trận dùng `nf` 5 chữ số vì `geom.n` chỉ 1 chữ số thập phân),
                           `arcade.py` (vibeKing: tủ arcade dựng bằng đa giác 3D, màn hình = 3 ảnh chụp luân phiên ở lớp vector), `atlas.py` (didau: bản đồ giấy gấp + ghim/dây/cờ SMIL + ảnh in app), `dossier.py` (Classified: bìa hồ sơ 3D, nón sáng, dấu giáng xuống),
                           `sample_t34.py` (sinh `docs/style/t34/{vibeking,didau,classified}.svg` + `docs/style/t34-missions.jpg`). Ảnh nguồn mới: `tools/shots/didau-room.jpg`. Cả ba chỉ cần fonttools + Barlow/Pricedown ở máy chủ repo (không nối Actions: không có số liệu động).
@@ -235,6 +236,7 @@ tools/preview.py          Bảng ảnh cục bộ bằng Chrome headless: mỗi 
 tools/budget.py           Kiểm dung lượng: cả trang ≤ 5 MB, banner ≤ 1 MB (thoát mã 1 nếu vượt). Chỉ thư viện chuẩn
 tools/fonts/              Anton (tiêu đề), Barlow Regular/SemiBold/Bold (chữ nhỏ). Giấy phép OFL kèm theo.
 data/stats.json           Số liệu (Actions ghi đè mỗi ngày)
+data/hud-plate.webp       Nền HUD v3 (cảnh phố, 1245×510, 211 KB), KHÔNG đổi theo số liệu. Dựng ở máy chủ repo bằng `sample_t33.py` (hud3.render_plate), commit tay; đổi nền thì commit file này, workflow có `paths` để dựng lại hud.
 data/radio.json           Danh sách bài radio (bài thật do chủ repo chọn)
 tools/shots/*.jpg         Ảnh chụp thật của vibeKing (nhúng base64 vào SVG). KHÔNG đưa ảnh desktop đầy đủ vào đây
 .github/workflows/update.yml   Cron 03:17 UTC: fetch + build + commit; job snake → nhánh `output`
@@ -251,14 +253,14 @@ python3 tools/preview.py 0,2.4,6,12 /tmp/preview.png   # bảng 4 mốc, khổ 3
 python3 tools/budget.py                        # kiểm ngân sách: cả trang ≤ 5 MB, banner ≤ 1 MB
 ```
 `preview.py` gọi cứng `google-chrome`; máy chủ repo chỉ có `google-chrome-stable` → đặt một symlink tên `google-chrome` vào PATH tạm khi chạy.
-Sửa `data/radio.json` thì phải chạy lại `--static --only radio` ở máy chủ repo (radio v3 có decal Pricedown nên là asset tĩnh; trigger `paths: data/radio.json` của workflow giờ chỉ dựng lại hud).
+Sửa `data/radio.json` thì phải chạy lại `--static --only radio` ở máy chủ repo (radio v3 có decal Pricedown nên là asset tĩnh; trigger `paths: data/radio.json` của workflow giờ chỉ dựng lại hud; `paths` có thêm `data/hud-plate.webp`).
 Lưu ý khi chạy Actions: số liệu Actions (GITHUB_TOKEN) có thể lệch số cục bộ vì quyền xem đóng góp riêng tư khác nhau;
 sau mỗi lần push, Actions sẽ ghi đè `assets/hud.svg` — luôn `git pull --rebase` trước khi push.
 Workflow có `concurrency` để hai lượt chạy không tranh nhánh `output`/`main`.
 
 ## 6. Hiện trạng (cập nhật 2026-11-28, sau khi nối asset v3; CHƯA push)
 **README (chưa sửa, theo thứ tự):** banner → 01 PLAYER ONE → 02 PLAYER STATUS (HUD) → 03 MISSIONS (vibeKing + Classified) → 04 LOADOUT → 05 RADIO → ảnh rắn + dòng fan-made.
-Asset v3 đã ghi ĐÈ đúng tên README dùng (phương án A chủ repo chọn 28/11), nên README hiện ra v3 ngay khi push, trừ HUD (vẫn v2) và didau (file mới, README chưa trỏ tới).
+Asset v3 đã ghi ĐÈ đúng tên README dùng (phương án A chủ repo chọn 28/11), nên README hiện ra v3 ngay khi push, trừ didau (file mới, README chưa trỏ tới). HUD v3 đã nối ở commit sau (mục 8, "HUD v3 nối Actions").
 
 | File (v3, dựng bằng `--static`) | Nguồn đã duyệt | Dung lượng |
 |---|---|---|
@@ -268,10 +270,10 @@ Asset v3 đã ghi ĐÈ đúng tên README dùng (phương án A chủ repo chọ
 | `poster-vibeking.svg` / `poster-didau.svg` / `poster-classified.svg` | T3.4 (MISSION 01 / 02 / 03) | 420 / 388 / 285 KB |
 | `loadout.svg` | T3.5 vòng chọn vũ khí, 4 góc | 271 KB |
 | `poster-radio.svg` | T3.6 mặt đài trong xe | 280 KB |
-| `hud.svg` | **vẫn v2** (Actions); HUD v3 nối ở task sau | 142 KB |
+| `hud.svg` | **HUD v3** (Actions hằng ngày, nền `data/hud-plate.webp` + `hud_layer.compose`) | 334 KB |
 
 Kiểm 28/11: khung t = 0 và t = 5 so với bản trong `docs/style/t*/`: 10 file khớp tuyệt đối; banner sai số TB 1.3/255 (max 30, 4 px > 20; nhiễu mã hoá do render lại từ đầu, đủ 28 ảnh), Safehouse TB 0.33/255.
-`budget.py`: trang 2.96 MB (+ didau 0.38 MB khi README trỏ tới = 3.35 MB; HUD v3 thêm ~0.19 MB), banner 903 KB ≤ 1 MiB: đạt. `preview.py` sáng/tối: hiển thị đúng.
+`budget.py`: trang 2.96 MB (+ didau 0.38 MB khi README trỏ tới = 3.35 MB; HUD v3 thêm ~0.19 MB → sau khi nối HUD đo được 3,155 KB chưa tính didau), banner 903 KB ≤ 1 MiB: đạt. `preview.py` sáng/tối: hiển thị đúng.
 Chế độ mặc định đã thử trong bản sao sạch không có Pricedown, venv chỉ fonttools: chỉ ghi `hud.svg` (giống hệt bản đã commit); `--static` dừng mã 1.
 
 **Bảng v2 cũ (đã bị thay, lấy lại bằng `git show 9a1aa20:assets/<file>`):**
@@ -425,9 +427,18 @@ Hook "Hold the last line" lấy từ menu game vibeKing.
   Tên file: phương án **A** (ghi đè tên README đang dùng + `poster-didau.svg` mới). Chi tiết + số đo ở mục 5, 6.
   **Asset v2 đã bị thay (chủ repo quyết giữ bản sao hay bỏ hẳn; hiện chỉ còn trong git):** `banner.svg`, `h-profile.svg`, `h-status.svg`, `h-missions.svg`, `h-loadout.svg`, `h-radio.svg`,
   `poster-profile.svg`, `poster-vibeking.svg`, `poster-classified.svg`, `loadout.svg`, `poster-radio.svg`. Code v2 không còn ai gọi: `build_assets.banner/chapter/poster/loadout`, `props.figure_scene/dial_scene` (chưa xoá).
-  **Việc kế tiếp:** (1) task HUD: `build_assets.hud()` → `hud_layer.compose(stats, plate)` với plate commit trong repo (đề xuất `data/hud-plate.webp`), có thể phải sửa workflow;
+  **Việc kế tiếp:** (1) ~~task HUD~~ **XONG 28/11** (xem "HUD v3 nối Actions" ngay trên);
   (2) task README: trỏ `poster-didau.svg` (link repo didau), sửa alt Classified "Mission 02" → "Mission 03", alt mới theo `ALT` của từng module, thêm `?v=N` vượt cache camo;
   (3) push (nhớ `git pull --rebase` vì Actions commit stats) rồi T2.5 / T4.2: chủ repo xem trên GitHub thật + app mobile (SMIL sprite WebP, `<use>` glyph, mask, feDisplacementMap chưa xác nhận).
+  **HUD v3 nối Actions — XONG code + commit, CHƯA push (28/11).** (1) `data/hud-plate.webp` = bản sao từng byte của `docs/style/t33/hud-plate.webp`. (2) `build_assets.hud(st)` đọc plate rồi `hud_layer.compose(st, plate)`;
+  hàm HUD v2 cũ bị thay (lấy lại: `git show a9f2b38:tools/build_assets.py`; helper `status_bar` còn trong file, không ai gọi). (3) Workflow: giữ cron `17 3 * * *`, `concurrency`, job `snake`, `pip install fonttools` như cũ;
+  chỉ thêm `data/hud-plate.webp` vào `paths` của trigger push để đổi nền thì hud dựng lại. (4) `assets/hud.svg` đã dựng lại bằng số liệu trong `data/stats.json` (143 commit, chưa chạy `fetch_stats` ở repo thật) nên README hiện HUD v3 ngay khi push.
+  Kiểm như CI: venv sạch chỉ có fonttools 4.69.1, bản sao repo KHÔNG có `tools/fonts/local/`, `python tools/fetch_stats.py luchub-19` rồi `python tools/build_assets.py` (không dùng `-I`: cờ này bỏ thư mục script khỏi `sys.path`).
+  Với đúng số liệu của lần dựng T3.3 (154 commit, 22 ngày, 972) đầu ra **giống từng byte** `docs/style/t33/hud.svg` (340 766 B). Số liệu giả, dựng qua `build_assets.py` rồi chụp bằng Chrome headless `--disable-gpu`:
+  0 commit → 0 sao, sao 1 nhấp nháy, icon vũ khí mờ, "Land 1 more commit to earn star 1." · 1 commit → 1 sao trắng · 9 commit → "Land 1 more commit to earn star 2." (số ít đúng) · 59 → 3 sao · 200 → 6 sao ĐỎ, không sao nhấp nháy, "Maximum heat. Keep your head down.".
+  **Lỗi tìm thấy khi thử và đã sửa:** `hud_layer.alt_text` viết "from 1 commits" (số nhiều sai); nay "1 commit". Dòng mục tiêu trong ảnh vốn đã đúng số ít.
+  Lưu ý: `hud_layer.G` (bộ `Glyphs`) là biến module, mỗi lần gọi `compose()` cộng dồn glyph vào `<defs>`; Actions chỉ gọi một lần mỗi tiến trình nên đúng, nhưng thử nhiều bộ số liệu thì chạy mỗi bộ một tiến trình riêng (nếu không, defs dư glyph, SVG vẫn đúng).
+  Việc chủ repo còn lại cho HUD: xem trên GitHub thật (`<use>` glyph, `<animate>` thanh chỉ số/sao); số liệu của Actions (GITHUB_TOKEN) có thể lệch số cục bộ.
 - REFERENCES còn yếu: chưa có toàn văn review IGN/Eurogamer/GameSpot. Nếu chủ repo dán đoạn về HUD/điện thoại thì nâng độ tin cậy. Chưa xem được nội dung ảnh "Vice City Postcard" (chủ repo mở tay, không tải vào repo).
 - Đã xác nhận SMIL chạy trên GitHub thật. Vẫn cần kiểm tra nền sáng và app mobile.
 - **Chương Safehouse (rice chính) — CHỜ.** Rice chính nằm ở laptop, nhiều lớp, chưa có repo chính thức; ảnh thật chưa có. Một lần đã đưa áp phích từ PC (Mint LTS, ít tùy biến) lên với câu "rebuilt by hand" → sai, đã gỡ. Đừng đưa lại ảnh PC này.
