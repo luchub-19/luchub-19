@@ -2,8 +2,15 @@
 """Sinh toàn bộ SVG của profile (phong cách hoàng hôn Vice City / GTA VI).
 
 Chữ được chuyển thành đường vẽ (path) nên hiển thị đúng trên GitHub mà không cần font.
-Cần: pip install fonttools.   Chạy: python3 tools/build_assets.py
-Dữ liệu: data/stats.json (tools/fetch_stats.py), data/radio.json (bài hát tự chọn).
+Hai chế độ:
+    python3 tools/build_assets.py            PHẦN ĐỘNG (GitHub Actions, hằng ngày): chỉ ghi assets/hud.svg từ data/stats.json.
+                                             Chỉ cần fonttools; không Pricedown, không numpy/Pillow/Chrome.
+    CHROME=google-chrome-stable <venv>/bin/python tools/build_assets.py --static [--work DIR] [--only banner,chapters,...]
+                                             PHẦN TĨNH v3 (CHỈ ở máy chủ repo, rồi commit): banner, 5 dải chương, Safehouse,
+                                             3 mission, loadout, radio. Cần fonttools + pillow + numpy + Chrome + Pricedown ở
+                                             tools/fonts/local/ (STYLE 5.4: Actions không được dùng Pricedown). Thiếu Pricedown thì dừng.
+Actions không bao giờ ghi đè phần tĩnh: chế độ mặc định không đụng tới các file đó.
+Dữ liệu: data/stats.json (tools/fetch_stats.py), data/radio.json (bài radio, đọc ở --static: sửa json thì dựng lại ở máy chủ repo).
 
 Cấu trúc: thư viện vẽ nằm ở tools/art/ (palette, geom, text, sky, street, palm, car, props);
 file này chỉ ghép cảnh và ghi SVG.
@@ -420,29 +427,69 @@ def loadout():
 
 
 # =============================================================================
+# =============================================================================
+# PHẦN TĨNH v3 (--static): dựng ở máy chủ repo bằng thư viện tools/art/ (đã duyệt T2.4, T3.1–T3.6)
+# =============================================================================
+
+# asset README -> (nhóm cho --only, hàm dựng trả svg_text). Import muộn để chế độ mặc định không cần numpy/Pillow/Chrome.
+def _static_jobs(work):
+    from art import chapters, safehouse, arcade, atlas, dossier, loadout as lo, radio
+    from art import sample_t24
+
+    def banner_v3():
+        mk = sample_t24.Maker(work / "banner", False)
+        return sample_t24.build_banner(mk)[0]
+
+    def strip(k):
+        return lambda: chapters.build(chapters.STRIPS[k], cache=work / f"h-{k}")[0]
+
+    def mod(m, key):
+        return lambda: m.build(cache=work / key)[0]
+
+    return [
+        ("banner.svg", "banner", banner_v3),
+        ("h-profile.svg", "chapters", strip("01")),
+        ("h-status.svg", "chapters", strip("02")),
+        ("h-missions.svg", "chapters", strip("03")),
+        ("h-loadout.svg", "chapters", strip("04")),
+        ("h-radio.svg", "chapters", strip("05")),
+        ("poster-profile.svg", "profile", mod(safehouse, "profile")),
+        ("poster-vibeking.svg", "missions", mod(arcade, "vibeking")),
+        ("poster-didau.svg", "missions", mod(atlas, "didau")),
+        ("poster-classified.svg", "missions", mod(dossier, "classified")),
+        ("loadout.svg", "loadout", mod(lo, "loadout")),
+        ("poster-radio.svg", "radio", mod(radio, "radio")),
+    ]
+
+
+STATIC_GROUPS = ("banner", "chapters", "profile", "missions", "loadout", "radio")
+
+
+def build_static(work, only=None):
+    import sys
+    pd = ROOT / "tools" / "fonts" / "local" / "Pricedown Bl.otf"
+    if not pd.exists():
+        sys.exit(f"--static: thiếu {pd.relative_to(ROOT)} (STYLE 5.4). Không dựng phần tĩnh bằng Anton thay thế.")
+    work.mkdir(parents=True, exist_ok=True)
+    for name, group, fn in _static_jobs(work):
+        if only and group not in only:
+            continue
+        write(name, fn())
+
+
 if __name__ == "__main__":
-    stats = json.loads((ROOT / "data" / "stats.json").read_text())
-    tracks = json.loads((ROOT / "data" / "radio.json").read_text())["tracks"]
-    banner()
-    chapter("h-profile.svg", "01", "PLAYER ONE", "LUCHUB-19 // LEONIDA", "pink", False, 3)
-    chapter("h-status.svg", "02", "PLAYER STATUS", "UPDATED DAILY", "violet", True, 8)
-    chapter("h-missions.svg", "03", "MISSIONS", "AVAILABLE NOW", "orange", False, 13)
-    chapter("h-loadout.svg", "04", "LOADOUT", "EQUIPPED", "cyan", True, 19)
-    poster("poster-profile.svg", "PLAYER 01", ["LUCHUB-19"], "Wants clean code. The bugs have other plans.",
-           "Writes C++ and TypeScript. Public work: a raylib shooter, a hangout planner, a SwayFX desktop with a hand-written shell, and a study platform for data structures.",
-           ["Works on my machine.", "One more commit."], ["C++", "TYPESCRIPT", "LINUX"], fg="figure",
-           alt="Player one: luchub-19, a developer who writes C++ and TypeScript", label="FOLLOW",
-           card=("luchub-19", "Find me on GitHub. Messages answered at the speed of a compile."))
-    hud(stats)
-    poster("poster-vibeking.svg", "MISSION 01", ["HARDCORE", "SPACE INVADERS"], "Hold the last line",
-           "Endless waves. Nine kinds of enemy. A boss every fifth wave. The medic dies first, or nothing does.",
-           ["Kill the medic first.", "Insert coin."], ["C++", "RAYLIB", "GLSL"],
-           bg="vibeking-combat.jpg", fg=("vibeking-boss.jpg", (324, 56, 152, 150)),
-           alt="Mission 01: Hardcore Space Invaders, a C++ and raylib shooter")
-    poster("poster-classified.svg", "MISSION 02", ["TOP", "SECRET"], "Clearance required", "",
-           ["Some missions never make the credits."], ["???", "???"], redacted=True,
-           alt="Mission 02: classified, details redacted", label="ACCESS DENIED")
-    loadout()
-    chapter("h-radio.svg", "05", "RADIO", "ON AIR", "violet", False, 31)
-    poster("poster-radio.svg", "ON AIR", ["LUCHUB FM"], "Now playing", "", [], [], fg="dial", label=None, tracks=tracks, height=350,
-           alt="Luchub FM 19.11 now playing: " + ", ".join(f"{t['title']} by {t['artist']}" for t in tracks))
+    import argparse
+    ap = argparse.ArgumentParser(description="Dựng SVG của profile (xem docstring đầu file).")
+    ap.add_argument("--static", action="store_true", help="dựng phần tĩnh v3 (chỉ ở máy chủ repo, cần Pricedown)")
+    ap.add_argument("--work", default=str(Path.home() / ".cache" / "luchub-19" / "static"), help="thư mục cache render của --static")
+    ap.add_argument("--only", default="", help="với --static: " + ",".join(STATIC_GROUPS))
+    args = ap.parse_args()
+    if args.static:
+        only = {g for g in args.only.split(",") if g}
+        bad = only - set(STATIC_GROUPS)
+        if bad:
+            ap.error(f"--only không biết: {','.join(sorted(bad))}")
+        build_static(Path(args.work), only)
+    else:
+        stats = json.loads((ROOT / "data" / "stats.json").read_text())
+        hud(stats)

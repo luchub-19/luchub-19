@@ -425,6 +425,16 @@ def assemble(S, plate_data, plate_mime):
 
 
 # --------------------------------------------------------------------------- main
+def build_banner(mk: Maker):
+    """Dựng SVG banner hoàn chỉnh. Trả (svg_text, S sprite, plate bytes, [(tên, byte)] của sprite).
+    Dùng chung cho main() và `build_assets.py --static`."""
+    S = build_sprites(mk)
+    q = dict(palm=72, car=80, cloud=62, occ=75, sign=72)
+    sizes = encode_all(S, q)
+    plate, mime = render.encode(S["plate"], "webp", max_bytes=PLATE_BYTES)
+    return assemble(S, plate, mime), S, plate, sizes
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "docs" / "style" / "t24-banner.svg"))
@@ -442,12 +452,8 @@ def main():
         for c in pick_windows(b0):
             print(c[0], [round(v, 1) for v in c[2]])
         return
-    S = build_sprites(mk)
-    print(f"sprite xong: {time.time() - t0:.0f} s")
-    q = dict(palm=72, car=80, cloud=62, occ=75, sign=72)
-    sizes = encode_all(S, q)
-    plate, mime = render.encode(S["plate"], "webp", max_bytes=PLATE_BYTES)
-    svg = assemble(S, plate, mime)
+    svg, S, plate, sizes = build_banner(mk)
+    print(f"dựng xong: {time.time() - t0:.0f} s")
     out = Path(a_.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(svg)
