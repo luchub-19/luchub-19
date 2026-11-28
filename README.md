@@ -1,32 +1,34 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="luchub-19: C++, Python, TypeScript. Games, tools, Linux rice." width="100%">
+<img src="assets/banner.svg?v=3" alt="luchub-19: C++, Python, TypeScript. Games, tools, Linux rice. Looking north up an Ocean Drive-style street at dusk: Art Deco hotels with neon signs, a white 80s sports car driving away, swaying palms and a typed tagline." width="100%">
 
 </div>
 
-<img src="assets/h-profile.svg" alt="Chapter 01: Player One" width="100%">
+<img src="assets/h-profile.svg?v=3" alt="Chapter 01: Player One. LUCHUB-19 // LEONIDA." width="100%">
 
-<a href="https://github.com/luchub-19"><img src="assets/poster-profile.svg" alt="Player one: luchub-19 writes C++ and TypeScript. Public work: a raylib shooter, a hangout planner, a SwayFX desktop with a hand-written shell, and a study platform for data structures." width="100%"></a>
+<a href="https://github.com/luchub-19"><img src="assets/poster-profile.svg?v=3" alt="Player one: a desk by a window over Ocean Drive at dusk. A laptop runs a dev server, a coffee steams, a note reads 'One more commit.', a sticker reads 'Works on my machine.' Writes C++ and TypeScript. Public work: a raylib shooter, a hangout planner, a SwayFX desktop with a hand-written shell, and a study platform for data structures." width="100%"></a>
 
-<img src="assets/h-status.svg" alt="Chapter 02: Player status" width="100%">
+<img src="assets/h-status.svg?v=3" alt="Chapter 02: Player status. Updated daily." width="100%">
 
-<img src="assets/hud.svg" alt="Player HUD generated from my GitHub activity: wanted stars from commits in the last 30 days, bars from active days, yearly contributions and repos touched" width="100%">
+<img src="assets/hud.svg?v=3" alt="Player HUD generated daily from my GitHub activity, over an Ocean Drive dusk scene with a white sports car driving past Art Deco hotels. Wanted stars, up to 6, come from commits in the last 30 days. Three bars: health is active days out of the last 30, energy is contributions this year, focus is repos touched out of public repos. Two money counters: bank is contributions this year x $10, cash is commits in the last 30 days x $10. Five evidence icons: CCTV is active days, face is repos touched, clothes is public repos, car is contributions this year, weapon is commits in the last 30 days and dims at zero." width="100%">
 
-<img src="assets/h-missions.svg" alt="Chapter 03: Missions" width="100%">
+<img src="assets/h-missions.svg?v=3" alt="Chapter 03: Missions. Available now." width="100%">
 
-<a href="https://github.com/luchub-19/vibeKing"><img src="assets/poster-vibeking.svg" alt="Mission 01: Hardcore Space Invaders, a C++ and raylib shooter with nine enemy types and a boss every fifth wave" width="100%"></a>
+<a href="https://github.com/luchub-19/vibeKing"><img src="assets/poster-vibeking.svg?v=3" alt="Mission 01: Hardcore Space Invaders. An arcade cabinet in a dim game room plays a C++ and raylib shooter. Endless waves. Nine kinds of enemy. A boss every fifth wave. The medic dies first, or nothing does." width="100%"></a>
 
-<img src="assets/poster-classified.svg" alt="Mission 02: classified, details redacted" width="100%">
+<a href="https://github.com/luchub-19/didau"><img src="assets/poster-didau.svg?v=3" alt="Mission 02: didau. A paper map on a sunlit table with four friends' pins, route strings meeting at one venue, and a printed screenshot of the Hangout Planner app. Hangout Planner. A shared room where the group suggests places, votes, and breaks ties in favour of whoever travels farthest. About 70,000 real venues across Ho Chi Minh City and Hanoi. No accounts." width="100%"></a>
+
+<img src="assets/poster-classified.svg?v=3" alt="Mission 03: classified, details redacted. A manila folder stamped CLASSIFIED stands under a single desk lamp. Clearance required." width="100%">
 
 <sub>Screenshots are the game's own built-in showcase scenes (combat, boss). Sprites: Kenney, CC0.</sub>
 
-<img src="assets/h-loadout.svg" alt="Chapter 04: Loadout" width="100%">
+<img src="assets/h-loadout.svg?v=3" alt="Chapter 04: Loadout. Equipped." width="100%">
 
-<img src="assets/loadout.svg" alt="Loadout: C and C++, Python, TypeScript, Linux" width="100%">
+<img src="assets/loadout.svg?v=3" alt="Loadout: C and C++, Python, TypeScript, Linux. A weapon wheel on a hotel rooftop at night: C and C++ is a chainsaw (games, DSA, raw speed), Python is a pocket multi-tool (scripts and automation), TypeScript is a pistol with a laser sight and a safety (web apps and tooling), Linux is a crowbar (Sway, terminals, rice)." width="100%">
 
-<img src="assets/h-radio.svg" alt="Chapter 05: Radio" width="100%">
+<img src="assets/h-radio.svg?v=3" alt="Chapter 05: Radio. On air." width="100%">
 
-<img src="assets/poster-radio.svg" alt="Luchub FM 19.11 now playing: HUMBLE. by Kendrick Lamar, Wow. by Post Malone, Goodbyes by Post Malone" width="100%">
+<img src="assets/poster-radio.svg?v=3" alt="LUCHUB FM 19.11 now playing: HUMBLE. by Kendrick Lamar, Wow. by Post Malone, Goodbyes by Post Malone. A car stereo glowing in the dashboard of a white sports car at night, seen from the driver's seat. Its amber display shows the station and track, and three preset buttons mark the three songs. Pop-up headlights light a causeway across the bay, with city lights blurred beyond the rain on the windshield." width="100%">
 
 <div align="center">
 
